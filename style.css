@@ -269,3 +269,6 @@ header .langs .chip { padding: 5px 12px; font-size: 13px; }
 .tournav button { flex: 1; border: 0; border-radius: 14px; padding: 12px; font-weight: 700; background: var(--bg2); }
 .tournav button.primary { background: linear-gradient(135deg, var(--accent2), var(--accent)); color: #fff; }
 #probe { position: fixed; left: -10000px; top: 0; width: 240px; height: 135px; overflow: hidden; opacity: 0; pointer-events: none; }
+
+/* 2.9.1 : les initiales disparaissent quand le logo est chargé (logos transparents de Pluto TV). */
+.logo.img { color: transparent; text-shadow: none; }
