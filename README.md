@@ -1,4 +1,4 @@
-# Cap Orient (GéoDirect)
+# GéoDirect
 
 Télé en direct, caméras des villes et des autoroutes, podcasts et journaux, en français, anglais, espagnol, arabe, hébreu, persan, turc, russe et chinois.
 

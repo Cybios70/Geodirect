@@ -2038,12 +2038,12 @@ const I18N = {
 "Aucune chaîne ne correspond à ces filtres.": "No channel matches these filters.",
 "Automatique": "Automatic",
 "Autres provinces et États": "Other provinces and states",
-"Bienvenue dans Cap Orient": "Welcome to Cap Orient",
+"Bienvenue dans GéoDirect": "Welcome to GéoDirect",
 "Caméra ajoutée": "Cam added",
 "Caméra en direct. Si elle est hors ligne, touchez un autre flux.": "Live cam. If it is offline, tap another stream.",
 "Caméras d’autoroute · Amérique du Nord": "Highway cams · North America",
 "Caméras en direct des grandes villes": "Live cams from major cities",
-"Cap Orient 2.5 — reconstruction indépendante. Les flux appartiennent à leurs diffuseurs; disponibilité variable selon la région.": "Cap Orient 2.5 — independent build. Streams belong to their broadcasters; availability varies by region.",
+"GéoDirect 2.8 — reconstruction indépendante. Les flux appartiennent à leurs diffuseurs; disponibilité variable selon la région.": "GéoDirect 2.8 — independent build. Streams belong to their broadcasters; availability varies by region.",
 "Ce diffuseur ne permet pas la lecture dans l’app.": "This broadcaster does not allow in-app playback.",
 "Ce réseau ne répond pas depuis l’app pour le moment.": "This network is not responding from the app right now.",
 "Ces réseaux n’ouvrent pas leurs données : leur carte officielle s’ouvre à l’extérieur.": "These networks don’t share their data: their official map opens outside the app.",
@@ -2293,12 +2293,12 @@ const I18N = {
 "Aucune chaîne ne correspond à ces filtres.": "Ningún canal coincide con estos filtros.",
 "Automatique": "Automático",
 "Autres provinces et États": "Otras provincias y estados",
-"Bienvenue dans Cap Orient": "Bienvenido a Cap Orient",
+"Bienvenue dans GéoDirect": "Bienvenido a GéoDirect",
 "Caméra ajoutée": "Cámara añadida",
 "Caméra en direct. Si elle est hors ligne, touchez un autre flux.": "Cámara en vivo. Si está desconectada, toque otra señal.",
 "Caméras d’autoroute · Amérique du Nord": "Cámaras de autopista · América del Norte",
 "Caméras en direct des grandes villes": "Cámaras en vivo de grandes ciudades",
-"Cap Orient 2.5 — reconstruction indépendante. Les flux appartiennent à leurs diffuseurs; disponibilité variable selon la région.": "Cap Orient 2.5 — versión independiente. Las señales pertenecen a sus emisoras; la disponibilidad varía según la región.",
+"GéoDirect 2.8 — reconstruction indépendante. Les flux appartiennent à leurs diffuseurs; disponibilité variable selon la région.": "GéoDirect 2.8 — versión independiente. Las señales pertenecen a sus emisoras; la disponibilidad varía según la región.",
 "Ce diffuseur ne permet pas la lecture dans l’app.": "Esta emisora no permite la reproducción en la app.",
 "Ce réseau ne répond pas depuis l’app pour le moment.": "Esta red no responde desde la app por ahora.",
 "Ces réseaux n’ouvrent pas leurs données : leur carte officielle s’ouvre à l’extérieur.": "Estas redes no abren sus datos: su mapa oficial se abre fuera de la app.",
@@ -4007,7 +4007,7 @@ async function verifyAll(out) {
 
 /* ---------- Présentation (première ouverture) ---------- */
 const TOUR = [
-  ["👋", "Bienvenue dans Cap Orient", "Télé en direct, caméras du monde, podcasts et journaux, réunis dans une seule app. Choisissez la langue de l’interface :"],
+  ["👋", "Bienvenue dans GéoDirect", "Télé en direct, caméras du monde, podcasts et journaux, réunis dans une seule app. Choisissez la langue de l’interface :"],
   ["📺", "La télé en direct", "Chaînes d’information, Pluto TV et chaînes YouTube. « ▶ Dans l’app » se lit ici; « ↗ Externe » s’ouvre chez le diffuseur. Les puces du haut filtrent par langue : français, anglais ou espagnol."],
   ["🏙️", "Caméras en direct", "Le menu du haut donne accès aux caméras des grandes villes et aux caméras d’autoroute du Québec, de la Colombie-Britannique, de New York et de la Californie, lues dans l’app."],
   ["🎙️", "Podcasts et journaux", "Les podcasts populaires (Joe Rogan, Tucker Carlson, Thinkerview…) se lisent dans l’app. « Journaux de droite » affiche les derniers titres en français, en anglais et en espagnol, avec un mode lecture."],
@@ -4393,7 +4393,7 @@ function options(m) {
   p.append(
     el(
       "p",
-      T("Cap Orient 2.5 — reconstruction indépendante. Les flux appartiennent à leurs diffuseurs; disponibilité variable selon la région."),
+      T("GéoDirect 2.8 — reconstruction indépendante. Les flux appartiennent à leurs diffuseurs; disponibilité variable selon la région."),
       "muted",
     ),
   );

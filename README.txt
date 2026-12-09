@@ -1,4 +1,4 @@
-CAP ORIENT 2.7
+GÉODIRECT 2.8 (anciennement Cap Orient)
 
 DÉPLOIEMENT SUR NETLIFY (le plus simple)
 1. Aller sur https://app.netlify.com/drop (se connecter ou créer un compte gratuit).
@@ -89,6 +89,12 @@ CHANGEMENTS 2.5
   Pluto et ne peut pas être retiré par l'app.
 - Relais réseau (Options) : relais publics gratuits activés par défaut; relais personnel
   cap-orient-relais-worker.js (remplace pluto-relais-worker.js) pour Pluto, caméras et journaux.
+
+CHANGEMENTS 2.8
+- L'application s'appelle maintenant GéoDirect (en-tête, nom sous l'icône, titre, présentation d'accueil).
+  Même logo, même adresse : favoris et réglages sont conservés.
+- Pour voir le nouveau nom sous l'icône de l'iPhone : supprimer l'icône puis réinstaller
+  (Safari → Partager → Sur l'écran d'accueil).
 
 CHANGEMENTS 2.7
 - Caméras en direct vérifiées une à une le 9 décembre 2026 : 27 vidéos supprimées, privées,
