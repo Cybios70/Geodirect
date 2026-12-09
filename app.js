@@ -213,7 +213,9 @@ const $ = (id) => document.getElementById(id),
   },
   LANG_KEYS = ["fra", "eng", "spa"],
   cats = {
+    geo: "Moyen-Orient et international",
     news: "Information",
+    weather: "Environnement · météo et catastrophes",
     droite: "Médias de droite · Amérique et Europe",
     alternative: "Médias indépendants et opinions",
     eschatology: "Eschatologie chrétienne",
@@ -224,7 +226,6 @@ const $ = (id) => document.getElementById(id),
     sports: "Sport",
     religious: "Religion",
     legislative: "Parlements et politique",
-    weather: "Météo",
     movies: "Films",
     kids: "Enfants",
     music: "Musique",
@@ -1673,21 +1674,14 @@ for (let c of curated) {
   ];
 }
 
-/* ---------- 2.6 : chaînes GéoDirect (géopolitique, Moyen-Orient, autres langues) ----------
-   Identifiants UC… vérifiés le 9 décembre 2026 : chaîne existante et intégration autorisée. */
-Object.assign(langs, {
-  ara: "العربية",
-  heb: "עברית",
-  fas: "فارسی",
-  tur: "Türkçe",
-  rus: "Русский",
-  zho: "中文",
-});
-LANG_KEYS.push("ara", "heb", "fas", "tur", "rus", "zho");
-const IPTV_LANGS = ["fra", "eng", "spa"];
-const geo = (name, lang, country, uc, domain) => ({
-  name, lang, country, cat: "news", youtube: true,
-  logo: "https://www.google.com/s2/favicons?sz=128&domain=" + domain,
+/* ---------- 2.9 : Moyen-Orient et international, Environnement ----------
+   Langues gardées : français, anglais, espagnol. Identifiants vérifiés le 9 décembre 2026
+   (chaîne existante, intégration autorisée). */
+const IPTV_LANGS = LANG_KEYS;
+const ytLogo = (domain) => "https://www.google.com/s2/favicons?sz=128&domain=" + domain;
+// Chaîne YouTube : direct, puis vidéos récentes, puis ouverture externe.
+const geo = (name, lang, country, uc, domain, cat = "geo") => ({
+  name, lang, country, cat, youtube: true, logo: ytLogo(domain),
   sources: [
     {
       type: "youtube",
@@ -1704,58 +1698,64 @@ const geo = (name, lang, country, uc, domain) => ({
     { type: "web", label: "YouTube ↗", url: "https://www.youtube.com/channel/" + uc + "/live" },
   ],
 });
-// Chaînes sans lecture intégrée possible : ouverture externe seulement.
-const ext = (name, lang, country, url, domain) => ({
-  name, lang, country, cat: "news",
-  logo: "https://www.google.com/s2/favicons?sz=128&domain=" + domain,
-  sources: [{ type: "web", url }],
+// Directs précis (vidéos) quand l'identifiant de chaîne n'est pas connu, plus un lien externe.
+const vids = (name, lang, country, ids, handle, domain, cat = "geo", extra = {}) => ({
+  name, lang, country, cat, youtube: true, logo: ytLogo(domain), ...extra,
+  sources: [
+    ...ids.map((v, i) => ({
+      type: "youtube",
+      label: ids.length > 1 ? "Flux " + (i + 1) : "Direct",
+      url: "https://www.youtube.com/embed/" + v,
+      external: "https://www.youtube.com/watch?v=" + v,
+    })),
+    { type: "web", label: "YouTube ↗", url: "https://www.youtube.com/@" + handle + "/live" },
+  ],
 });
 curated.push(
-  // Français
+  // Moyen-Orient et international · français
   geo("CGTN Français", "fra", "CN", "UCcfLuU0NFT0ZRoQy4jk6GdA", "cgtn.com"),
   geo("TRT Français", "fra", "TR", "UC6raWB-dh2MZKIxe-NMdJ2Q", "trt.net.tr"),
-  // English
+  // anglais
+  geo("Al Arabiya English", "eng", "SA", "UCIZJ9a6P_nxCFJTmL0gh_IQ", "english.alarabiya.net"),
   geo("CGTN", "eng", "CN", "UCgrNz-aDmcr2uuto8_DL2jg", "cgtn.com"),
   geo("WION", "eng", "IN", "UC_gUM8rL-Lrg6O3adPW9K1g", "wionews.com"),
   geo("NHK World", "eng", "JP", "UCSPEjw8F2nQDtmUKPFNF7_A", "nhk.or.jp"),
   geo("Africanews", "eng", "CG", "UC1_E8NeF5QHY2dtdLRBCCLA", "africanews.com"),
   geo("ILTV Israel News", "eng", "IL", "UCBjNT5icGqnxUs4tjjqaagw", "iltv.tv"),
   geo("The Times of Israel", "eng", "IL", "UCKM3VQFIITaRegPDkLlLeKA", "timesofisrael.com"),
-  // Español
+  vids("Nations Unies · UN Web TV", "eng", "UN", ["vYRfQo6JMxc"], "unitednations", "un.org"),
+  // espagnol
   geo("France 24 Español", "spa", "FR", "UCUdOoVWuWmgo1wByzcsyKDQ", "france24.com"),
   geo("Euronews Español", "spa", "EU", "UCyoGb3SMlTlB8CLGVH4c8Rw", "euronews.com"),
   geo("CGTN Español", "spa", "CN", "UCd94YCD7yp6d-YZSRYWyeFA", "cgtn.com"),
-  // العربية
-  geo("Al Jazeera", "ara", "QA", "UCfiwzLy-8yKzIbsmZTzxDgw", "aljazeera.net"),
-  geo("Al Jazeera Mubasher", "ara", "QA", "UCCv1Pd24oPErw5S7zJWltnQ", "aljazeeramubasher.net"),
-  geo("Al Arabiya", "ara", "SA", "UCahpxixMCwoANAftn6IxkTg", "alarabiya.net"),
-  geo("Al Hadath", "ara", "SA", "UCrj5BGAhtWxDfqbza9T9hqA", "alhadath.net"),
-  geo("Sky News Arabia", "ara", "AE", "UCIJXOvggjKtCagMfxvcCzAA", "skynewsarabia.com"),
-  geo("BBC Arabic", "ara", "GB", "UCelk6aHijZq-GJBBB9YpReA", "bbc.com"),
-  geo("France 24 Arabic", "ara", "FR", "UCdTyuXgmJkG_O8_75eqej-w", "france24.com"),
-  geo("DW Arabic", "ara", "DE", "UC30ditU5JI16o5NbFsHde_Q", "dw.com"),
-  geo("CGTN Arabic", "ara", "CN", "UCQmJk0ErE_FiorcLBsDKORA", "cgtn.com"),
-  geo("Al Mayadeen", "ara", "LB", "UC9YbjpvsFZytS0DnO1FnTKw", "almayadeen.net"),
-  geo("Palestine TV", "ara", "PS", "UC1xAKR0vwwrHeorDesok6vw", "pbc.ps"),
-  // עברית
-  geo("i24NEWS עברית", "heb", "IL", "UCisowXt5wZkp2sR3rFh9lnQ", "i24news.tv"),
-  geo("N12 · החדשות", "heb", "IL", "UCZH1ZFHSLSZEh_Ek2L-vrgA", "mako.co.il"),
-  ext("Kan 11 · כאן 11", "heb", "IL", "https://www.kan.org.il/live/", "kan.org.il"),
-  // فارسی
-  geo("Iran International", "fas", "GB", "UCat6bC0Wrqq9Bcq7EkH_yQw", "iranintl.com"),
-  geo("Manoto", "fas", "GB", "UCnUdm0u-2FRffBnxQYHuTHA", "manototv.com"),
-  // Türkçe
-  geo("TRT Haber", "tur", "TR", "UCBgTP2LOFVPmq15W-RH-WXA", "trthaber.com"),
-  geo("CNN TÜRK", "tur", "TR", "UCV6zcRug6Hqp1UX_FdyUeBg", "cnnturk.com"),
-  geo("TGRT Haber", "tur", "TR", "UCzgrZ-CndOoylh2_e72nSBQ", "tgrthaber.com"),
-  // Русский
-  geo("Current Time", "rus", "US", "UCBG57608Hukev3d0d-gvLhQ", "currenttime.tv"),
-  geo("DW Russian", "rus", "DE", "UCXoAjrdHFa2hEL3Ug8REC1w", "dw.com"),
-  geo("Euronews Russian", "rus", "EU", "UCFzJjgVicCtFxJ5B0P_ei8A", "euronews.com"),
-  // 中文
-  geo("TVBS News", "zho", "TW", "UC5nwNW4KdC0SzrhF9BXEYOQ", "tvbs.com.tw"),
-  geo("CCTV", "zho", "CN", "UCcLK3j-XWdGBnt5bR9NJHaQ", "cctv.com"),
+  vids("DW Español", "spa", "DE", ["yZh3xsFqCt8"], "dwespanol", "dw.com"),
+  // Environnement · météo et catastrophes
+  geo("FOX Weather", "eng", "US", "UC1FbPiXx59_ltnFVx7IxWow", "foxweather.com", "weather"),
+  geo("WeatherNation", "eng", "US", "UCiOmTCan1HRYtZ_wWu15KJQ", "weathernationtv.com", "weather"),
+  geo("The Weather Network", "eng", "CA", "UClQK9j4uUAnrZamq1_FhtcQ", "theweathernetwork.com", "weather"),
+  geo("MétéoMédia", "fra", "CA", "UC_FoNxQ_Uw8gp0_7GcBmcIQ", "meteomedia.com", "weather"),
+  geo("Max Velocity · tempêtes en direct", "eng", "US", "UCpYQmszu4IP37xyt3RQb2gw", "youtube.com", "weather"),
+  vids("Volcans d'Islande · multicaméras", "und", "IS", ["qkSvU9j4kqM", "NHWYF3BfBkA", "8VjPqa2go6o"], "afartv", "afar.tv", "weather"),
+  vids("Volcan Kīlauea · Hawaï (USGS)", "und", "US", ["HggWKlZv9yk", "JH8npQ8FhjA", "gXKuUyKt8mc", "6IaMqotNF_s"], "usgs", "usgs.gov", "weather"),
+  vids("Volcan Etna · Sicile", "und", "IT", ["EGk3Mr0OshE", "l7dshNvAvpw"], "afartv", "afar.tv", "weather"),
+  vids("Volcan de Fuego · Guatemala", "und", "GT", ["cNW2nytVkfs"], "afartv", "afar.tv", "weather"),
+  vids("Séismes en direct · carte mondiale", "und", "", ["rvtygG4n6ew", "MRR5Ex4W4_Q"], "GlobalQuake", "usgs.gov", "weather"),
+  vids("Radar météo · Texas Storm Chasers", "eng", "US", ["JUk7ZT-io6c"], "texasstormchasers", "texasstormchasers.com", "weather"),
 );
+// i24NEWS Français : direct intégré ajouté devant le lien externe.
+for (let c of curated)
+  if (c.name === "i24NEWS Français")
+    c.sources.unshift(
+      { type: "youtube", label: "Direct", url: "https://www.youtube.com/embed/59Xwwk4eS3s", external: "https://www.youtube.com/watch?v=59Xwwk4eS3s" },
+      { type: "youtube", label: "Flux 2", url: "https://www.youtube.com/embed/sI2EIVDhiT8", external: "https://www.youtube.com/watch?v=sI2EIVDhiT8" },
+    );
+// Chaînes internationales déplacées d'« Information » vers « Moyen-Orient et international ».
+const GEO_NAMES = [
+  "France 24", "France 24 English", "i24NEWS Français", "i24NEWS English", "Euronews Français",
+  "Euronews English", "TV5MONDE Info", "Africanews Français", "RFI", "DW News", "Al Jazeera English",
+  "TRT World", "CNA", "TVP World", "BBC News", "Sky News",
+];
+for (let c of curated) if (c.cat === "news" && GEO_NAMES.includes(c.name)) c.cat = "geo";
 
 /* ---------- Pluto TV ---------- */
 const PLUTO_WEB = "https://pluto.tv/ca/live-tv/";
@@ -2006,6 +2006,11 @@ async function refreshPluto(silent = false) {
 // Traductions de l'interface (le français est la langue source).
 const I18N = {
 "en": {
+"Moyen-Orient et international": "Middle East & international",
+"Moyen-Orient": "Middle East",
+"Environnement · météo et catastrophes": "Environment · weather & disasters",
+"Environnement": "Environment",
+"Caméras et cartes": "Cams & maps",
 "Accueil": "Home",
 "Options": "Settings",
 "Chaînes": "Channels",
@@ -2043,7 +2048,7 @@ const I18N = {
 "Caméra en direct. Si elle est hors ligne, touchez un autre flux.": "Live cam. If it is offline, tap another stream.",
 "Caméras d’autoroute · Amérique du Nord": "Highway cams · North America",
 "Caméras en direct des grandes villes": "Live cams from major cities",
-"GéoDirect 2.8 — reconstruction indépendante. Les flux appartiennent à leurs diffuseurs; disponibilité variable selon la région.": "GéoDirect 2.8 — independent build. Streams belong to their broadcasters; availability varies by region.",
+"GéoDirect 2.9 — reconstruction indépendante. Les flux appartiennent à leurs diffuseurs; disponibilité variable selon la région.": "GéoDirect 2.9 — independent build. Streams belong to their broadcasters; availability varies by region.",
 "Ce diffuseur ne permet pas la lecture dans l’app.": "This broadcaster does not allow in-app playback.",
 "Ce réseau ne répond pas depuis l’app pour le moment.": "This network is not responding from the app right now.",
 "Ces réseaux n’ouvrent pas leurs données : leur carte officielle s’ouvre à l’extérieur.": "These networks don’t share their data: their official map opens outside the app.",
@@ -2261,6 +2266,11 @@ const I18N = {
 "Virginie · 511 Virginia": "Virginia · 511 Virginia"
 },
 "es": {
+"Moyen-Orient et international": "Oriente Medio e internacional",
+"Moyen-Orient": "Oriente Medio",
+"Environnement · météo et catastrophes": "Medio ambiente · tiempo y desastres",
+"Environnement": "Medio ambiente",
+"Caméras et cartes": "Cámaras y mapas",
 "Accueil": "Inicio",
 "Options": "Ajustes",
 "Chaînes": "Canales",
@@ -2298,7 +2308,7 @@ const I18N = {
 "Caméra en direct. Si elle est hors ligne, touchez un autre flux.": "Cámara en vivo. Si está desconectada, toque otra señal.",
 "Caméras d’autoroute · Amérique du Nord": "Cámaras de autopista · América del Norte",
 "Caméras en direct des grandes villes": "Cámaras en vivo de grandes ciudades",
-"GéoDirect 2.8 — reconstruction indépendante. Les flux appartiennent à leurs diffuseurs; disponibilité variable selon la région.": "GéoDirect 2.8 — versión independiente. Las señales pertenecen a sus emisoras; la disponibilidad varía según la región.",
+"GéoDirect 2.9 — reconstruction indépendante. Les flux appartiennent à leurs diffuseurs; disponibilité variable selon la région.": "GéoDirect 2.9 — versión independiente. Las señales pertenecen a sus emisoras; la disponibilidad varía según la región.",
 "Ce diffuseur ne permet pas la lecture dans l’app.": "Esta emisora no permite la reproducción en la app.",
 "Ce réseau ne répond pas depuis l’app pour le moment.": "Esta red no responde desde la app por ahora.",
 "Ces réseaux n’ouvrent pas leurs données : leur carte officielle s’ouvre à l’extérieur.": "Estas redes no abren sus datos: su mapa oficial se abre fuera de la app.",
@@ -2668,7 +2678,7 @@ function merge() {
     ...(prefs.pluto ? plutoChannels() : []),
   ]) {
     // Seules les langues française, anglaise et espagnole sont gardées (les caméras n'ont pas de langue).
-    if (!LANG_KEYS.includes(c.lang) && c.cat !== "cams") continue;
+    if (!LANG_KEYS.includes(c.lang) && c.cat !== "cams" && c.lang !== "und") continue;
     let id =
       c.cat === "pluto" ? "pluto-" + c.sources[0].id : key(c.name, c.lang);
     if (!map.has(id)) map.set(id, { ...c, id, sources: [] });
@@ -2733,6 +2743,8 @@ function toggle(id) {
   if (current) $("star").textContent = fav.includes(current.id) ? "★" : "☆";
 }
 const shortCats = {
+  geo: "Moyen-Orient",
+  weather: "Environnement",
   news: "Information",
   droite: "Médias de droite",
   alternative: "Indépendants",
@@ -2837,7 +2849,7 @@ const tvOnly = (c) => c.cat !== "cams" && c.cat !== "podcast";
 function filtered() {
   return channels.filter(
     (c) =>
-      (prefs.lang === "all" || c.lang === prefs.lang) &&
+      (prefs.lang === "all" || c.lang === prefs.lang || c.lang === "und") &&
       (query ? norm(c.name).includes(norm(query)) : tvOnly(c)) &&
       (!country || c.country === country) &&
       (!category ||
@@ -3039,6 +3051,9 @@ function drawResults() {
         group(r, T(v) + " · " + langName(lng), subset, 20,
           [Tf("Tout voir ({n}) ›", { n: arr.length }), () => goCategory(k)], true);
       }
+      // Sans langue (volcans, séismes…) : une rangée à part.
+      group(r, T(v) + " · " + T("Caméras et cartes"), arr.filter((c) => c.lang === "und"), 20,
+        [Tf("Tout voir ({n}) ›", { n: arr.length }), () => goCategory(k)], true);
     }
   } else {
     r.append(el("p", Tf("{n} chaînes · disponibilité variable", { n: a.length }), "muted count"));
@@ -4393,7 +4408,7 @@ function options(m) {
   p.append(
     el(
       "p",
-      T("GéoDirect 2.8 — reconstruction indépendante. Les flux appartiennent à leurs diffuseurs; disponibilité variable selon la région."),
+      T("GéoDirect 2.9 — reconstruction indépendante. Les flux appartiennent à leurs diffuseurs; disponibilité variable selon la région."),
       "muted",
     ),
   );

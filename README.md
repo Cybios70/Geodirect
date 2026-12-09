@@ -1,6 +1,6 @@
 # GéoDirect
 
-Télé en direct, caméras des villes et des autoroutes, podcasts et journaux, en français, anglais, espagnol, arabe, hébreu, persan, turc, russe et chinois.
+Télé en direct, caméras des villes et des autoroutes, podcasts et journaux, en français, anglais et espagnol.
 
 Site : https://cybios70.github.io/Geodirect/
 

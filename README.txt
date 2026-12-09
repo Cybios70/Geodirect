@@ -1,4 +1,4 @@
-GÉODIRECT 2.8 (anciennement Cap Orient)
+GÉODIRECT 2.9 (anciennement Cap Orient)
 
 DÉPLOIEMENT SUR NETLIFY (le plus simple)
 1. Aller sur https://app.netlify.com/drop (se connecter ou créer un compte gratuit).
@@ -89,6 +89,19 @@ CHANGEMENTS 2.5
   Pluto et ne peut pas être retiré par l'app.
 - Relais réseau (Options) : relais publics gratuits activés par défaut; relais personnel
   cap-orient-relais-worker.js (remplace pluto-relais-worker.js) pour Pluto, caméras et journaux.
+
+CHANGEMENTS 2.9
+- Langues : français, anglais et espagnol seulement. Les chaînes en arabe, hébreu, persan, turc,
+  russe et chinois ajoutées en 2.6 et 2.7 sont retirées.
+- Nouvelle catégorie « Moyen-Orient et international », en tête de l'accueil : France 24, i24NEWS,
+  Euronews, TV5MONDE Info, RFI, Al Jazeera English, Al Arabiya English, TRT World, CGTN, DW, WION,
+  NHK World, CNA, TVP World, BBC News, Sky News, ILTV, The Times of Israel, Africanews,
+  Nations Unies (UN Web TV), et en espagnol France 24, Euronews, CGTN et DW Español.
+- i24NEWS Français se lit maintenant dans l'app (direct YouTube officiel), avec le site en secours.
+- Nouvelle catégorie « Environnement · météo et catastrophes » : FOX Weather, WeatherNation,
+  The Weather Network, MétéoMédia, Max Velocity (tempêtes), radar Texas Storm Chasers, volcans
+  (Islande, Kīlauea/USGS, Etna, Fuego) et séismes en direct (carte mondiale).
+  Les caméras et cartes sans langue s'affichent quelle que soit la langue choisie.
 
 CHANGEMENTS 2.8
 - L'application s'appelle maintenant GéoDirect (en-tête, nom sous l'icône, titre, présentation d'accueil).
