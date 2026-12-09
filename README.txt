@@ -1,4 +1,4 @@
-CAP ORIENT 2.6
+CAP ORIENT 2.7
 
 DÉPLOIEMENT SUR NETLIFY (le plus simple)
 1. Aller sur https://app.netlify.com/drop (se connecter ou créer un compte gratuit).
@@ -89,6 +89,15 @@ CHANGEMENTS 2.5
   Pluto et ne peut pas être retiré par l'app.
 - Relais réseau (Options) : relais publics gratuits activés par défaut; relais personnel
   cap-orient-relais-worker.js (remplace pluto-relais-worker.js) pour Pluto, caméras et journaux.
+
+CHANGEMENTS 2.7
+- Caméras en direct vérifiées une à une le 9 décembre 2026 : 27 vidéos supprimées, privées,
+  terminées ou interdites d'intégration ont été retirées et remplacées par des directs lisibles dans l'app.
+- 5 nouvelles caméras : Québec (Château Frontenac et port), Ukraine (Kyiv, Odessa, Kharkiv),
+  Moyen-Orient (caméras Israël, Iran, Qatar), La Mecque (Masjid al-Haram), Istanbul (aéroport).
+- Montréal aéroport, Washington, Miami, Las Vegas, Amsterdam, Jackson Hole et Jérusalem : nouveaux flux.
+  Jackson Hole passe de l'ouverture externe à la lecture dans l'app.
+- 3 chaînes ajoutées : Palestine TV (arabe), CNN TÜRK et TGRT Haber (turc).
 
 CHANGEMENTS 2.6
 - Site publié sur GitHub Pages : https://cybios70.github.io/Geodirect/
