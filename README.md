@@ -1,9 +1,12 @@
-# GéoDirect
+# Cap Orient (GéoDirect)
 
-Application web (PWA) pour regarder en direct des chaînes d'information internationales (géopolitique, Moyen-Orient, politique internationale) en français, en anglais et en d'autres langues.
+Télé en direct, caméras des villes et des autoroutes, podcasts et journaux, en français, anglais, espagnol, arabe, hébreu, persan, turc, russe et chinois.
 
-- `index.html` : l'application (Accueil, Favoris, Langues, Réglages)
-- `channels.js` : la liste des chaînes `[idChaîneYouTube, nom, langue, pays, médiaÉtat, région, logo]`
-- `manifest.json`, `sw.js`, icônes : installation sur l'écran d'accueil
+Site : https://cybios70.github.io/Geodirect/
 
-Les directs proviennent des chaînes YouTube officielles des diffuseurs (`youtube.com/embed/live_stream?channel=…`).
+- `index.html`, `style.css`, `app.js` : l'application
+- `manifest.json`, `sw.js`, `icon-*.png`, `logo.svg` : installation sur l'écran d'accueil
+- `cap-orient-relais-worker.js` : relais Cloudflare facultatif (voir `README.txt`)
+- `netlify.toml`, `_headers` : utilisés seulement si le site est déployé sur Netlify
+
+Notes de version et mode d'emploi détaillé : `README.txt`.
