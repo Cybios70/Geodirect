@@ -1,4 +1,4 @@
-GÉODIRECT 2.9 (anciennement Cap Orient)
+GÉODIRECT 3.0 (anciennement Cap Orient)
 
 DÉPLOIEMENT SUR NETLIFY (le plus simple)
 1. Aller sur https://app.netlify.com/drop (se connecter ou créer un compte gratuit).
@@ -6,11 +6,22 @@ DÉPLOIEMENT SUR NETLIFY (le plus simple)
    (celui qui contient index.html) dans la zone de dépôt.
    Netlify Drop accepte aussi le ZIP directement ; si l'app ne s'affiche pas, utiliser le dossier.
 3. Netlify donne une adresse du type https://nom-aleatoire.netlify.app
-   Renommer : Site configuration → Change site name (ex. cap-orient.netlify.app).
+   Renommer : Site configuration → Change site name (ex. geodirect.netlify.app).
 4. Mise à jour plus tard : onglet Deploys → glisser le nouveau dossier dans la zone de dépôt.
 
 INSTALLATION SUR IPHONE
 Ouvrir l'adresse HTTPS dans Safari → Partager → Sur l'écran d'accueil.
+
+NOUVEAUTÉS 3.0
+- Menu « Journaux de gauche » (français, anglais, espagnol), présenté comme « Journaux de droite ».
+- Menu « Religion et persécution » : nouvelles des organisations qui documentent la persécution
+  des chrétiens dans le monde (Portes Ouvertes, AED, Œuvre d’Orient, ICC, Morning Star News…).
+- Bouton ⟳ « Mise à jour » en haut : teste les chaînes YouTube, les flux vidéo et les journaux.
+  Ce qui ne répond pas reste affiché avec un logo grisé « Hors service temporairement »
+  et redevient normal à la mise à jour suivante. Options → « Masquer les chaînes hors service »
+  pour les cacher plutôt que les griser.
+- Relais Cloudflare : fichier renommé geodirect-relais-worker.js, avec les nouveaux sites
+  (le recopier dans Cloudflare pour que les nouveaux journaux passent par votre relais).
 
 NOTES
 - netlify.toml : en-têtes de sécurité et absence de cache sur sw.js (les mises à jour arrivent).
@@ -88,7 +99,7 @@ CHANGEMENTS 2.5
   Si tout est refusé, la chaîne s'ouvre sur pluto.tv : cet écran d'accueil appartient au site de
   Pluto et ne peut pas être retiré par l'app.
 - Relais réseau (Options) : relais publics gratuits activés par défaut; relais personnel
-  cap-orient-relais-worker.js (remplace pluto-relais-worker.js) pour Pluto, caméras et journaux.
+  geodirect-relais-worker.js (remplace pluto-relais-worker.js) pour Pluto, caméras et journaux.
 
 CHANGEMENTS 2.9
 - Langues : français, anglais et espagnol seulement. Les chaînes en arabe, hébreu, persan, turc,
@@ -131,8 +142,8 @@ CHANGEMENTS 2.6
 - manifest.json complété (il était vide) : installation sur l'écran d'accueil plus fiable.
 
 RELAIS PERSONNEL (recommandé si des journaux ou caméras d'autoroute ne se chargent pas)
-1. dash.cloudflare.com → Workers & Pages → Créer → Worker → coller cap-orient-relais-worker.js → Déployer.
-2. Copier l'adresse https://….workers.dev dans Cap Orient → Options → Relais réseau → Enregistrer.
+1. dash.cloudflare.com → Workers & Pages → Créer → Worker → coller geodirect-relais-worker.js → Déployer.
+2. Copier l'adresse https://….workers.dev dans GéoDirect → Options → Relais réseau → Enregistrer.
 
 LIMITES CONNUES
 - Les vidéos de caméras YouTube changent parfois d'identifiant quand le diffuseur relance son direct :

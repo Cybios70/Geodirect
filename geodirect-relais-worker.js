@@ -1,7 +1,7 @@
-// Relais Cap Orient (Cloudflare Workers, offre gratuite) — facultatif mais le plus fiable.
+// Relais GéoDirect (Cloudflare Workers, offre gratuite) — facultatif mais le plus fiable.
 // Sert à : Pluto TV (jeton + grille), caméras d'autoroute (données publiques) et journaux (flux RSS, mode lecture).
 // 1. dash.cloudflare.com → Workers & Pages → Créer → Worker → coller ce code → Déployer.
-// 2. Copier l'adresse https://….workers.dev dans Cap Orient → Options → Relais réseau.
+// 2. Copier l'adresse https://….workers.dev dans GéoDirect → Options → Relais réseau.
 // Le relais ne lit que des pages publiques (sans connexion à un compte) et seulement sur les sites de la liste.
 const ROUTES = {
   "/boot": "https://boot.pluto.tv/v4/start",
@@ -23,6 +23,20 @@ const ALLOW = [
   "telegraph.co.uk", "dailymail.co.uk", "spectator.co.uk",
   "elmundo.es", "uecdn.es", "abc.es", "larazon.es", "eldebate.com", "libertaddigital.com",
   "okdiario.com", "theobjective.com", "elespanol.com", "panampost.com",
+  // 3.0 : journaux de gauche, religion et persécution
+  "acninternational.org", "aed-france.org", "aleteia.org", "ayudaalaiglesianecesitada.org",
+  "barnabasaid.org", "blast-info.fr", "chinaaid.org", "democracynow.org", "eldiario.es",
+  "elpais.com", "elsaltodiario.com", "huffpost.com", "humanite.fr", "independent.co.uk",
+  "infochretienne.com", "infolibre.es", "jacobin.com", "jornada.com.mx", "lapresse.ca",
+  "lavoixdesmartyrs.ca", "ledevoir.com", "lemonde.fr", "liberation.fr", "marianne.net",
+  "mediapart.fr", "mirror.co.uk", "monde-diplomatique.fr", "morningstarnews.org",
+  "motherjones.com", "msnbc.com", "nationalobserver.com", "newstatesman.com", "newyorker.com",
+  "nouvelobs.com", "nytimes.com", "oeuvre-orient.fr", "opendoorsuk.org", "opendoorsus.org",
+  "csw.org.uk", "pagina12.com.ar", "persecution.com", "persecution.org", "pivot.quebec", "politis.fr",
+  "portesouvertes.ca", "portesouvertes.fr", "publico.es", "puertasabiertas.org",
+  "releaseinternational.org", "reporterre.net", "salon.com", "slate.com", "soschretiensdorient.fr",
+  "theatlantic.com", "theguardian.com", "theintercept.com", "thenation.com", "thestar.com",
+  "thetyee.ca", "vomcanada.com", "vox.com", "washingtonpost.com", "zenit.org",
 ];
 const allowed = (host) => ALLOW.some((d) => host === d || host.endsWith("." + d));
 export default {

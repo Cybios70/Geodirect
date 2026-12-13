@@ -1,4 +1,4 @@
-/* GéoDirect — interface (base Cap Orient 2.4) */
+/* GéoDirect — interface (anciennement Cap Orient) */
 :root {
   color-scheme: light;
   --bg: #f3f5f9;
@@ -272,3 +272,16 @@ header .langs .chip { padding: 5px 12px; font-size: 13px; }
 
 /* 2.9.1 : les initiales disparaissent quand le logo est chargé (logos transparents de Pluto TV). */
 .logo.img { color: transparent; text-shadow: none; }
+
+/* ---------- 3.0 : bouton Mise à jour, hors service temporairement ---------- */
+.update { position: relative; font-size: 21px; line-height: 1; display: grid; place-items: center; }
+.update .ic { display: block; }
+.update.busy { color: var(--teal); border-color: var(--teal); }
+.update.busy .ic { animation: gd-spin 1.1s linear infinite; }
+.update.busy::after { content: attr(data-pct); position: absolute; left: 50%; top: 100%; transform: translateX(-50%); margin-top: 3px; font-size: 10px; font-weight: 800; color: var(--teal); white-space: nowrap; }
+@keyframes gd-spin { to { transform: rotate(360deg); } }
+.tile.down { opacity: 0.72; }
+.tile.down .logo { filter: grayscale(1) brightness(0.8); }
+.tile.down .name { color: var(--sub); }
+.logo .offtag { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2; font-size: 10px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; padding: 3px 7px; border-radius: 999px; background: rgba(20, 24, 33, 0.86); color: #fff; white-space: nowrap; text-shadow: none; }
+.badge.off { background: rgba(120, 128, 140, 0.18); color: var(--sub); }

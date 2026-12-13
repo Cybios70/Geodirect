@@ -2048,7 +2048,7 @@ const I18N = {
 "Caméra en direct. Si elle est hors ligne, touchez un autre flux.": "Live cam. If it is offline, tap another stream.",
 "Caméras d’autoroute · Amérique du Nord": "Highway cams · North America",
 "Caméras en direct des grandes villes": "Live cams from major cities",
-"GéoDirect 2.9 — reconstruction indépendante. Les flux appartiennent à leurs diffuseurs; disponibilité variable selon la région.": "GéoDirect 2.9 — independent build. Streams belong to their broadcasters; availability varies by region.",
+"GéoDirect 3.0 — reconstruction indépendante. Les flux appartiennent à leurs diffuseurs; disponibilité variable selon la région.": "GéoDirect 2.9 — independent build. Streams belong to their broadcasters; availability varies by region.",
 "Ce diffuseur ne permet pas la lecture dans l’app.": "This broadcaster does not allow in-app playback.",
 "Ce réseau ne répond pas depuis l’app pour le moment.": "This network is not responding from the app right now.",
 "Ces réseaux n’ouvrent pas leurs données : leur carte officielle s’ouvre à l’extérieur.": "These networks don’t share their data: their official map opens outside the app.",
@@ -2196,7 +2196,7 @@ const I18N = {
 "Vidéos YouTube de la chaîne.": "The channel’s YouTube videos.",
 "Vidéos récentes": "Recent videos",
 "Épisodes récents": "Recent episodes",
-"Votre propre relais (fichier cap-orient-relais-worker.js du ZIP, Cloudflare gratuit) est le plus fiable : il sert à Pluto TV, aux caméras d’autoroute et aux journaux. Les relais publics (allorigins, codetabs, rss2json) dépannent sans installation.": "Your own relay (cap-orient-relais-worker.js in the ZIP, free on Cloudflare) is the most reliable: it serves Pluto TV, highway cams and newspapers. Public relays (allorigins, codetabs, rss2json) help without any setup.",
+"Votre propre relais (fichier geodirect-relais-worker.js du ZIP, Cloudflare gratuit) est le plus fiable : il sert à Pluto TV, aux caméras d’autoroute et aux journaux. Les relais publics (allorigins, codetabs, rss2json) dépannent sans installation.": "Your own relay (geodirect-relais-worker.js in the ZIP, free on Cloudflare) is the most reliable: it serves Pluto TV, highway cams and newspapers. Public relays (allorigins, codetabs, rss2json) help without any setup.",
 "Votre relais Cloudflare facultatif (https://…workers.dev)": "Your optional Cloudflare relay (https://…workers.dev)",
 "Vues en direct lues dans l’app. Si un flux s’arrête, le suivant prend le relais; « Direct de la chaîne » suit la diffusion en cours.": "Live views played in the app. If a stream stops, the next one takes over; “Channel live” follows the current broadcast.",
 "Vérification : {n}/{total} · {fail} en panne · {live} en direct": "Checking: {n}/{total} · {fail} broken · {live} live",
@@ -2308,7 +2308,7 @@ const I18N = {
 "Caméra en direct. Si elle est hors ligne, touchez un autre flux.": "Cámara en vivo. Si está desconectada, toque otra señal.",
 "Caméras d’autoroute · Amérique du Nord": "Cámaras de autopista · América del Norte",
 "Caméras en direct des grandes villes": "Cámaras en vivo de grandes ciudades",
-"GéoDirect 2.9 — reconstruction indépendante. Les flux appartiennent à leurs diffuseurs; disponibilité variable selon la région.": "GéoDirect 2.9 — versión independiente. Las señales pertenecen a sus emisoras; la disponibilidad varía según la región.",
+"GéoDirect 3.0 — reconstruction indépendante. Les flux appartiennent à leurs diffuseurs; disponibilité variable selon la région.": "GéoDirect 2.9 — versión independiente. Las señales pertenecen a sus emisoras; la disponibilidad varía según la región.",
 "Ce diffuseur ne permet pas la lecture dans l’app.": "Esta emisora no permite la reproducción en la app.",
 "Ce réseau ne répond pas depuis l’app pour le moment.": "Esta red no responde desde la app por ahora.",
 "Ces réseaux n’ouvrent pas leurs données : leur carte officielle s’ouvre à l’extérieur.": "Estas redes no abren sus datos: su mapa oficial se abre fuera de la app.",
@@ -2463,7 +2463,7 @@ const I18N = {
 "Vidéos YouTube de la chaîne.": "Vídeos de YouTube del canal.",
 "Vidéos récentes": "Vídeos recientes",
 "Épisodes récents": "Episodios recientes",
-"Votre propre relais (fichier cap-orient-relais-worker.js du ZIP, Cloudflare gratuit) est le plus fiable : il sert à Pluto TV, aux caméras d’autoroute et aux journaux. Les relais publics (allorigins, codetabs, rss2json) dépannent sans installation.": "Su propio relé (archivo cap-orient-relais-worker.js del ZIP, gratis en Cloudflare) es el más fiable: sirve para Pluto TV, cámaras de autopista y periódicos. Los relés públicos (allorigins, codetabs, rss2json) ayudan sin instalación.",
+"Votre propre relais (fichier geodirect-relais-worker.js du ZIP, Cloudflare gratuit) est le plus fiable : il sert à Pluto TV, aux caméras d’autoroute et aux journaux. Les relais publics (allorigins, codetabs, rss2json) dépannent sans installation.": "Su propio relé (archivo geodirect-relais-worker.js del ZIP, gratis en Cloudflare) es el más fiable: sirve para Pluto TV, cámaras de autopista y periódicos. Los relés públicos (allorigins, codetabs, rss2json) ayudan sin instalación.",
 "Votre relais Cloudflare facultatif (https://…workers.dev)": "Su relé Cloudflare opcional (https://…workers.dev)",
 "Vues en direct lues dans l’app. Si un flux s’arrête, le suivant prend le relais; « Direct de la chaîne » suit la diffusion en cours.": "Vistas en vivo en la app. Si una señal se detiene, la siguiente toma el relevo; «Directo del canal» sigue la emisión actual.",
 "Vérification : {n}/{total} · {fail} en panne · {live} en direct": "Verificación: {n}/{total} · {fail} caídos · {live} en vivo",
@@ -2574,7 +2574,7 @@ let prefs = {
     auto: true,
     pluto: true,
     plutoRelay: "",
-    hideBroken: true,
+    hideBroken: false,
     publicRelay: true,
     ...load("prefs", {}),
   },
@@ -2600,11 +2600,81 @@ let prefs = {
   hiddenCount = 0;
 let channels = [],
   limit = 150;
+let verifying = null; // mise à jour en cours (bouton ⟳)
 // Langue de l'interface : français, anglais ou espagnol (choisie à la première ouverture).
 if (!["fr", "en", "es"].includes(prefs.ui))
   prefs.ui = /^es/i.test(navigator.language) ? "es" : /^en/i.test(navigator.language) ? "en" : "fr";
 if (prefs.lang !== "all" && !LANG_KEYS.includes(prefs.lang)) prefs.lang = "all";
 document.documentElement.lang = prefs.ui;
+// 3.0 : journaux de gauche, religion et persécution, bouton « Mise à jour ».
+Object.assign(I18N.en, {
+"Journaux de gauche": "Left-leaning papers",
+"Religion et persécution": "Religion & persecution",
+"🗞️ Journaux de gauche · francophones, anglophones et hispanophones": "🗞️ Left-leaning newspapers · French, English and Spanish",
+"📰 Journaux de droite · francophones, anglophones et hispanophones": "📰 Right-leaning newspapers · French, English and Spanish",
+"✝️ Religion et persécution · les chrétiens persécutés dans le monde": "✝️ Religion & persecution · persecuted Christians around the world",
+"Nouvelles des organisations qui documentent la persécution des chrétiens et viennent en aide aux Églises persécutées, en français, en anglais et en espagnol. « ↗ Site » ouvre l’organisation (rapports, Index mondial, prière).": "News from organizations that document the persecution of Christians and help persecuted churches, in French, English and Spanish. “↗ Site” opens the organization (reports, World Watch List, prayer).",
+"Hors service": "Offline",
+"Hors service temporairement": "Temporarily offline",
+"Retour": "Back",
+"Italie (Rome)": "Italy (Rome)",
+"Mexique": "Mexico",
+"Argentine": "Argentina",
+"International": "International",
+"Arrêter la mise à jour": "Stop the update",
+"Mise à jour : vérifier les chaînes et les journaux": "Update: check channels and newspapers",
+"Pas de connexion Internet : mise à jour impossible.": "No Internet connection: update not possible.",
+"Mise à jour en cours… touchez ⟳ pour arrêter.": "Updating… tap ⟳ to stop.",
+"Mise à jour : {n}/{total} · {fail} hors service · {live} en direct": "Update: {n}/{total} · {fail} offline · {live} live",
+"Mise à jour arrêtée : {fail} hors service, {live} chaînes en direct.": "Update stopped: {fail} offline, {live} channels live.",
+"Mise à jour terminée : {fail} hors service temporairement, {live} chaînes en direct.": "Update done: {fail} temporarily offline, {live} channels live.",
+"Mise à jour des chaînes et journaux": "Update channels and newspapers",
+"Mettre à jour maintenant": "Update now",
+"Masquer les chaînes hors service (au lieu de griser leur logo)": "Hide offline channels (instead of greying out their logo)",
+"Le bouton ⟳ en haut (ou celui-ci) teste les chaînes YouTube, les flux vidéo et les journaux sur cet appareil (quelques minutes). Ce qui ne répond pas garde sa place avec un logo grisé « Hors service temporairement », et redevient normal à la prochaine mise à jour s’il fonctionne. « ● En direct » s’affiche sur les chaînes qui diffusent. Hors service actuellement : {n} chaînes, {p} journaux.": "The ⟳ button at the top (or this one) tests YouTube channels, video streams and newspapers on this device (a few minutes). Anything that doesn’t respond keeps its place with a greyed-out “Temporarily offline” logo, and returns to normal at the next update if it works. “● Live” shows on channels that are broadcasting. Currently offline: {n} channels, {p} newspapers.",
+"Dernière mise à jour : {d}": "Last update: {d}",
+"Aucune mise à jour faite sur cet appareil.": "No update done on this device yet.",
+"Tout remettre en service": "Put everything back in service",
+"Toutes les chaînes et tous les journaux sont remis en service": "All channels and newspapers are back in service",
+"Arrêt de la mise à jour…": "Stopping the update…",
+"Aucune réponse : la connexion semble coupée. Rien n’a été marqué hors service.": "No response: the connection seems to be down. Nothing was marked offline.",
+"Les podcasts populaires (Joe Rogan, Tucker Carlson, Thinkerview…) se lisent dans l’app. « Journaux de droite », « Journaux de gauche » et « Religion et persécution » affichent les derniers titres en français, en anglais et en espagnol, avec un mode lecture.": "Popular podcasts (Joe Rogan, Tucker Carlson, Thinkerview…) play in the app. “Right-leaning papers”, “Left-leaning papers” and “Religion & persecution” show the latest headlines in French, English and Spanish, with a reading mode.",
+"★ ajoute aux favoris. ⛶ Plein écran et AirPlay sont dans le lecteur. Le bouton ⟳ en haut fait une mise à jour : les chaînes et journaux qui ne répondent pas s’affichent avec un logo grisé « Hors service temporairement ». Le bouton ? rouvre cette présentation.": "★ adds to favourites. ⛶ Full screen and AirPlay are in the player. The ⟳ button at the top runs an update: channels and newspapers that don’t respond show a greyed-out “Temporarily offline” logo. The ? button reopens this introduction."
+});
+Object.assign(I18N.es, {
+"Journaux de gauche": "Periódicos de izquierda",
+"Religion et persécution": "Religión y persecución",
+"🗞️ Journaux de gauche · francophones, anglophones et hispanophones": "🗞️ Periódicos de izquierda · en francés, inglés y español",
+"📰 Journaux de droite · francophones, anglophones et hispanophones": "📰 Periódicos de derecha · en francés, inglés y español",
+"✝️ Religion et persécution · les chrétiens persécutés dans le monde": "✝️ Religión y persecución · los cristianos perseguidos en el mundo",
+"Nouvelles des organisations qui documentent la persécution des chrétiens et viennent en aide aux Églises persécutées, en français, en anglais et en espagnol. « ↗ Site » ouvre l’organisation (rapports, Index mondial, prière).": "Noticias de las organizaciones que documentan la persecución de los cristianos y ayudan a las Iglesias perseguidas, en francés, inglés y español. «↗ Sitio» abre la organización (informes, Lista mundial, oración).",
+"Hors service": "Fuera de servicio",
+"Hors service temporairement": "Fuera de servicio temporalmente",
+"Retour": "Volver",
+"Italie (Rome)": "Italia (Roma)",
+"Mexique": "México",
+"Argentine": "Argentina",
+"International": "Internacional",
+"Arrêter la mise à jour": "Detener la actualización",
+"Mise à jour : vérifier les chaînes et les journaux": "Actualizar: verificar canales y periódicos",
+"Pas de connexion Internet : mise à jour impossible.": "Sin conexión a Internet: no se puede actualizar.",
+"Mise à jour en cours… touchez ⟳ pour arrêter.": "Actualizando… toque ⟳ para detener.",
+"Mise à jour : {n}/{total} · {fail} hors service · {live} en direct": "Actualización: {n}/{total} · {fail} fuera de servicio · {live} en vivo",
+"Mise à jour arrêtée : {fail} hors service, {live} chaînes en direct.": "Actualización detenida: {fail} fuera de servicio, {live} canales en vivo.",
+"Mise à jour terminée : {fail} hors service temporairement, {live} chaînes en direct.": "Actualización terminada: {fail} fuera de servicio temporalmente, {live} canales en vivo.",
+"Mise à jour des chaînes et journaux": "Actualizar canales y periódicos",
+"Mettre à jour maintenant": "Actualizar ahora",
+"Masquer les chaînes hors service (au lieu de griser leur logo)": "Ocultar los canales fuera de servicio (en lugar de atenuar su logo)",
+"Le bouton ⟳ en haut (ou celui-ci) teste les chaînes YouTube, les flux vidéo et les journaux sur cet appareil (quelques minutes). Ce qui ne répond pas garde sa place avec un logo grisé « Hors service temporairement », et redevient normal à la prochaine mise à jour s’il fonctionne. « ● En direct » s’affiche sur les chaînes qui diffusent. Hors service actuellement : {n} chaînes, {p} journaux.": "El botón ⟳ de arriba (o este) prueba los canales de YouTube, las señales de vídeo y los periódicos en este dispositivo (unos minutos). Lo que no responde conserva su lugar con un logo atenuado «Fuera de servicio temporalmente» y vuelve a la normalidad en la siguiente actualización si funciona. «● En vivo» aparece en los canales que emiten. Fuera de servicio ahora: {n} canales, {p} periódicos.",
+"Dernière mise à jour : {d}": "Última actualización: {d}",
+"Aucune mise à jour faite sur cet appareil.": "Aún no se ha actualizado en este dispositivo.",
+"Tout remettre en service": "Volver a poner todo en servicio",
+"Toutes les chaînes et tous les journaux sont remis en service": "Todos los canales y periódicos vuelven a estar en servicio",
+"Arrêt de la mise à jour…": "Deteniendo la actualización…",
+"Aucune réponse : la connexion semble coupée. Rien n’a été marqué hors service.": "Sin respuesta: la conexión parece caída. No se marcó nada como fuera de servicio.",
+"Les podcasts populaires (Joe Rogan, Tucker Carlson, Thinkerview…) se lisent dans l’app. « Journaux de droite », « Journaux de gauche » et « Religion et persécution » affichent les derniers titres en français, en anglais et en espagnol, avec un mode lecture.": "Los pódcasts populares (Joe Rogan, Tucker Carlson, Thinkerview…) se ven en la app. «Periódicos de derecha», «Periódicos de izquierda» y «Religión y persecución» muestran los últimos titulares en francés, inglés y español, con modo lectura.",
+"★ ajoute aux favoris. ⛶ Plein écran et AirPlay sont dans le lecteur. Le bouton ⟳ en haut fait une mise à jour : les chaînes et journaux qui ne répondent pas s’affichent avec un logo grisé « Hors service temporairement ». Le bouton ? rouvre cette présentation.": "★ añade a favoritos. ⛶ Pantalla completa y AirPlay están en el reproductor. El botón ⟳ de arriba hace una actualización: los canales y periódicos que no responden aparecen con un logo atenuado «Fuera de servicio temporalmente». El botón ? vuelve a abrir esta presentación."
+});
 const T = (s) => (prefs.ui !== "fr" && I18N[prefs.ui]?.[s]) || s;
 const Tf = (s, o) => T(s).replace(/\{(\w+)\}/g, (_, k) => o[k] ?? "");
 const timeout = (ms) => {
@@ -2618,6 +2688,12 @@ if (load("ver", 0) < 4) {
   remote = remote.filter((c) => LANG_KEYS.includes(c.lang));
   save("remote", remote);
   save("ver", 4);
+}
+if (load("ver", 0) < 5) {
+  // 3.0 : les chaînes en panne restent visibles avec un logo grisé « Hors service temporairement ».
+  prefs.hideBroken = false;
+  save("prefs", prefs);
+  save("ver", 5);
 }
 plutoLive = load("plutoLive", null);
 plutoSession = load("plutoSession", null);
@@ -2693,6 +2769,14 @@ function merge() {
   }
   channels = [...map.values()];
   hiddenCount = 0;
+  // Hors service temporairement : toutes les sources vérifiables de la chaîne sont en panne
+  // (le « Direct » d'une chaîne qui n'est pas en ondes ne compte pas comme une panne).
+  for (let c of channels) {
+    let inapp = c.sources.filter((s) => s.type !== "web" && s.type !== "pluto"),
+      checkable = inapp.filter((s) => !/live_stream/.test(s.url));
+    if (!checkable.length) checkable = inapp.filter((s) => !/live_stream/.test(s.url) || srcChecks[s.url]);
+    c.down = checkable.length > 0 && checkable.every((s) => broken(s.url)) && !isLive(c);
+  }
   if (prefs.hideBroken) {
     // Les sources confirmées en panne sont retirées; une chaîne sans source restante disparaît.
     channels = channels.filter((c) => {
@@ -2788,20 +2872,26 @@ function logoBox(c) {
   return logo;
 }
 function tile(c) {
-  let t = el("article", null, "tile"),
+  let t = el("article", null, c.down ? "tile down" : "tile"),
     b = btn("", () => play(c));
   b.className = "play";
   b.setAttribute("aria-label", T("Regarder") + " " + title(c));
   let meta = el("span", null, "meta");
-  if (c.cat !== "road")
+  if (c.cat !== "road" && !c.down)
     meta.append(
       el("span", inApp(c) ? T("▶ Dans l’app") : T("↗ Externe"), inApp(c) ? "badge live" : "badge"),
     );
   if (isLive(c)) meta.append(el("span", T("● En direct"), "badge onair"));
   let status = checks[c.id];
-  if (status?.state === "fail") meta.append(el("span", T("Échec récent"), "badge warn"));
+  if (c.down) meta.append(el("span", T("Hors service temporairement"), "badge off"));
+  else if (status?.state === "fail") meta.append(el("span", T("Échec récent"), "badge warn"));
   if (c.geo) meta.append(el("span", T("Géobloqué ?"), "badge warn"));
-  b.append(logoBox(c), el("span", title(c), "name"), meta);
+  let lg = logoBox(c);
+  if (c.down) {
+    lg.querySelector(".livetag")?.remove();
+    lg.append(el("span", T("Hors service"), "offtag"));
+  }
+  b.append(lg, el("span", title(c), "name"), meta);
   let now = epg[c.tvg] ||
     (c.plutoNow?.title && c.plutoNow.stop > Date.now() ? c.plutoNow.title : "") ||
     c.sub2 || "";
@@ -2835,6 +2925,7 @@ function group(parent, title, arr, max = 0, more, row = false) {
   if (!arr.length) return;
   let head = el("div", null, "section-head");
   head.append(el("h2", title));
+  arr = [...arr].sort((a, b) => (a.down ? 1 : 0) - (b.down ? 1 : 0));
   let shown = max ? arr.slice(0, max) : arr;
   if (more && (row || shown.length < arr.length)) {
     let m = btn(more[0], more[1]);
@@ -2907,6 +2998,8 @@ const MENU = [
   ["roads", "🛣️", "Caméras d’autoroute"],
   ["podcasts", "🎙️", "Podcasts"],
   ["papers", "📰", "Journaux de droite"],
+  ["left", "🗞️", "Journaux de gauche"],
+  ["persecution", "✝️", "Religion et persécution"],
 ];
 function chrome() {
   $("menu").replaceChildren(
@@ -2925,6 +3018,7 @@ function chrome() {
   $("langs").hidden = ["roads", "options", "cams"].includes(tab);
   document.querySelector(".brand small").textContent = T("Télé par Internet · en direct");
   $("help").setAttribute("aria-label", T("Aide"));
+  updateButton();
   let labels = { home: "Accueil", channels: "Chaînes", options: "Options" };
   document.querySelectorAll("nav button").forEach((b) => {
     b.classList.toggle("active", b.dataset.tab === tab);
@@ -2954,7 +3048,7 @@ function render() {
   if (tab === "cams") return renderCams(m);
   if (tab === "roads") return renderRoads(m);
   if (tab === "podcasts") return renderPodcasts(m);
-  if (tab === "papers") return renderPapers(m);
+  if (isPress(tab)) return renderPapers(m);
   m.append(
     searchBox(T("Rechercher une chaîne"), query, (v) => {
       query = v;
@@ -3314,7 +3408,9 @@ function renderPodcasts(m) {
   if (!all.length) m.append(el("p", T("Aucun podcast dans cette langue."), "empty"));
 }
 
-/* ---------- Journaux de droite ---------- */
+/* ---------- Journaux : droite, gauche, religion et persécution ---------- */
+const paperRow = ([name, lang, country, site, rss]) => ({ name, lang, country, site, rss,
+  logo: "https://www.google.com/s2/favicons?sz=128&domain=" + new URL(site).hostname });
 const PAPERS = [
   // Francophones
   ["Le Figaro", "fra", "FR", "https://www.lefigaro.fr/", "https://www.lefigaro.fr/rss/figaro_actualites.xml"],
@@ -3368,9 +3464,109 @@ const PAPERS = [
   ["The Objective", "spa", "ES", "https://theobjective.com/", "https://theobjective.com/feed/"],
   ["El Español", "spa", "ES", "https://www.elespanol.com/", "https://www.elespanol.com/rss/"],
   ["PanAm Post", "spa", "US", "https://panampost.com/", "https://panampost.com/feed/"],
-].map(([name, lang, country, site, rss]) => ({ name, lang, country, site, rss,
-  logo: "https://www.google.com/s2/favicons?sz=128&domain=" + new URL(site).hostname }));
-const countryNames = { FR: "France", CA: "Canada", US: "États-Unis", GB: "Royaume-Uni", ES: "Espagne" };
+].map(paperRow);
+// Journaux de gauche (même présentation que les journaux de droite).
+const PAPERS_LEFT = [
+  // Francophones
+  ["Le Monde", "fra", "FR", "https://www.lemonde.fr/", "https://www.lemonde.fr/rss/une.xml"],
+  ["Libération", "fra", "FR", "https://www.liberation.fr/", "https://www.liberation.fr/arc/outboundfeeds/rss-all/?outputType=xml"],
+  ["L’Humanité", "fra", "FR", "https://www.humanite.fr/", "https://www.humanite.fr/feed"],
+  ["L’Obs", "fra", "FR", "https://www.nouvelobs.com/", "https://www.nouvelobs.com/a-la-une/rss.xml"],
+  ["Mediapart", "fra", "FR", "https://www.mediapart.fr/", "https://www.mediapart.fr/articles/feed"],
+  ["Marianne", "fra", "FR", "https://www.marianne.net/", "https://www.marianne.net/rss.xml"],
+  ["Le Monde diplomatique", "fra", "FR", "https://www.monde-diplomatique.fr/", "https://www.monde-diplomatique.fr/rss/"],
+  ["Reporterre", "fra", "FR", "https://reporterre.net/", "https://reporterre.net/spip.php?page=backend"],
+  ["Politis", "fra", "FR", "https://www.politis.fr/", ""],
+  ["Blast", "fra", "FR", "https://www.blast-info.fr/", ""],
+  ["Le Devoir", "fra", "CA", "https://www.ledevoir.com/", "https://www.ledevoir.com/rss/manchettes.xml"],
+  ["La Presse", "fra", "CA", "https://www.lapresse.ca/", "https://www.lapresse.ca/actualites/rss"],
+  ["Pivot", "fra", "CA", "https://pivot.quebec/", "https://pivot.quebec/feed/"],
+  // Anglophones
+  ["The New York Times", "eng", "US", "https://www.nytimes.com/", "https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml"],
+  ["The Washington Post", "eng", "US", "https://www.washingtonpost.com/", "https://feeds.washingtonpost.com/rss/national"],
+  ["The Atlantic", "eng", "US", "https://www.theatlantic.com/", "https://www.theatlantic.com/feed/all/"],
+  ["The New Yorker", "eng", "US", "https://www.newyorker.com/", "https://www.newyorker.com/feed/everything"],
+  ["The Nation", "eng", "US", "https://www.thenation.com/", "https://www.thenation.com/feed/?post_type=article"],
+  ["Mother Jones", "eng", "US", "https://www.motherjones.com/", "https://www.motherjones.com/feed/"],
+  ["Vox", "eng", "US", "https://www.vox.com/", "https://www.vox.com/rss/index.xml"],
+  ["HuffPost", "eng", "US", "https://www.huffpost.com/", "https://www.huffpost.com/section/front-page/feed"],
+  ["Slate", "eng", "US", "https://slate.com/", "https://slate.com/feeds/all.rss"],
+  ["Salon", "eng", "US", "https://www.salon.com/", "https://www.salon.com/feed/"],
+  ["The Intercept", "eng", "US", "https://theintercept.com/", "https://theintercept.com/feed/?lang=en"],
+  ["Jacobin", "eng", "US", "https://jacobin.com/", "https://jacobin.com/feed/"],
+  ["Democracy Now!", "eng", "US", "https://www.democracynow.org/", "https://www.democracynow.org/democracynow.rss"],
+  ["MSNBC", "eng", "US", "https://www.msnbc.com/", ""],
+  ["Toronto Star", "eng", "CA", "https://www.thestar.com/", ""],
+  ["The Tyee", "eng", "CA", "https://thetyee.ca/", "https://thetyee.ca/rss2.xml"],
+  ["Canada’s National Observer", "eng", "CA", "https://www.nationalobserver.com/", "https://www.nationalobserver.com/front/rss"],
+  ["The Guardian", "eng", "GB", "https://www.theguardian.com/", "https://www.theguardian.com/international/rss"],
+  ["The Independent", "eng", "GB", "https://www.independent.co.uk/", "https://www.independent.co.uk/news/rss"],
+  ["Daily Mirror", "eng", "GB", "https://www.mirror.co.uk/", "https://www.mirror.co.uk/news/?service=rss"],
+  ["New Statesman", "eng", "GB", "https://www.newstatesman.com/", "https://www.newstatesman.com/feed"],
+  // Hispanophones
+  ["El País", "spa", "ES", "https://elpais.com/", "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada"],
+  ["elDiario.es", "spa", "ES", "https://www.eldiario.es/", "https://www.eldiario.es/rss/"],
+  ["Público", "spa", "ES", "https://www.publico.es/", "https://www.publico.es/rss/"],
+  ["infoLibre", "spa", "ES", "https://www.infolibre.es/", "https://www.infolibre.es/rss/"],
+  ["El Salto", "spa", "ES", "https://www.elsaltodiario.com/", "https://www.elsaltodiario.com/general/feed"],
+  ["La Jornada", "spa", "MX", "https://www.jornada.com.mx/", "https://www.jornada.com.mx/rss/edicion.xml"],
+  ["Página/12", "spa", "AR", "https://www.pagina12.com.ar/", "https://www.pagina12.com.ar/rss/portada"],
+].map(paperRow);
+// Religion et persécution : organisations et médias qui documentent la persécution des chrétiens.
+const PAPERS_PERSECUTION = [
+  // Francophones
+  ["Portes Ouvertes France", "fra", "FR", "https://www.portesouvertes.fr/", ""],
+  ["Aide à l’Église en Détresse (AED)", "fra", "FR", "https://www.aed-france.org/", "https://www.aed-france.org/feed/"],
+  ["L’Œuvre d’Orient", "fra", "FR", "https://oeuvre-orient.fr/", "https://oeuvre-orient.fr/feed/"],
+  ["SOS Chrétiens d’Orient", "fra", "FR", "https://soschretiensdorient.fr/", "https://soschretiensdorient.fr/feed/"],
+  ["Info Chrétienne", "fra", "FR", "https://www.infochretienne.com/", "https://www.infochretienne.com/feed/"],
+  ["Aleteia", "fra", "FR", "https://fr.aleteia.org/", "https://fr.aleteia.org/feed/"],
+  ["Zenit", "fra", "IT", "https://fr.zenit.org/", "https://fr.zenit.org/feed/"],
+  ["Portes Ouvertes Canada", "fra", "CA", "https://www.portesouvertes.ca/", ""],
+  ["La Voix des Martyrs Canada", "fra", "CA", "https://www.lavoixdesmartyrs.ca/", ""],
+  // Anglophones
+  ["International Christian Concern", "eng", "US", "https://www.persecution.org/", "https://www.persecution.org/feed/"],
+  ["Morning Star News", "eng", "US", "https://morningstarnews.org/", "https://morningstarnews.org/feed/"],
+  ["Open Doors US · World Watch List", "eng", "US", "https://www.opendoorsus.org/", ""],
+  ["The Voice of the Martyrs", "eng", "US", "https://www.persecution.com/", ""],
+  ["ChinaAid", "eng", "US", "https://chinaaid.org/", "https://chinaaid.org/feed/"],
+  ["Voice of the Martyrs Canada", "eng", "CA", "https://www.vomcanada.com/", ""],
+  ["Release International", "eng", "GB", "https://releaseinternational.org/", "https://releaseinternational.org/feed/"],
+  ["Christian Solidarity Worldwide", "eng", "GB", "https://www.csw.org.uk/", ""],
+  ["Barnabas Aid", "eng", "GB", "https://www.barnabasaid.org/", ""],
+  ["Open Doors UK", "eng", "GB", "https://www.opendoorsuk.org/", ""],
+  ["Aid to the Church in Need", "eng", "INT", "https://acninternational.org/", "https://acninternational.org/feed/"],
+  // Hispanophones
+  ["Puertas Abiertas", "spa", "ES", "https://www.puertasabiertas.org/", ""],
+  ["Ayuda a la Iglesia Necesitada", "spa", "ES", "https://www.ayudaalaiglesianecesitada.org/", "https://www.ayudaalaiglesianecesitada.org/feed/"],
+  ["Aleteia Español", "spa", "ES", "https://es.aleteia.org/", "https://es.aleteia.org/feed/"],
+  ["Zenit Español", "spa", "IT", "https://es.zenit.org/", "https://es.zenit.org/feed/"],
+].map(paperRow);
+// Les trois rubriques du menu qui affichent des titres de journaux.
+const PRESS = {
+  papers: {
+    list: PAPERS,
+    title: "📰 Journaux de droite · francophones, anglophones et hispanophones",
+    text: "Les derniers titres s’affichent dans l’app, avec un mode lecture. L’article complet reste sur le site du journal (abonnement parfois requis).",
+  },
+  left: {
+    list: PAPERS_LEFT,
+    title: "🗞️ Journaux de gauche · francophones, anglophones et hispanophones",
+    text: "Les derniers titres s’affichent dans l’app, avec un mode lecture. L’article complet reste sur le site du journal (abonnement parfois requis).",
+  },
+  persecution: {
+    list: PAPERS_PERSECUTION,
+    title: "✝️ Religion et persécution · les chrétiens persécutés dans le monde",
+    text: "Nouvelles des organisations qui documentent la persécution des chrétiens et viennent en aide aux Églises persécutées, en français, en anglais et en espagnol. « ↗ Site » ouvre l’organisation (rapports, Index mondial, prière).",
+  },
+};
+const ALL_PAPERS = Object.values(PRESS).flatMap((x) => x.list);
+const isPress = (t) => Object.hasOwn(PRESS, t);
+// État des flux de journaux : {ok: date} ou {down: date} (hors service temporairement).
+let pressState = load("press", {});
+const paperDown = (p) => !!(p.rss && pressState[p.rss]?.down);
+const countryNames = { FR: "France", CA: "Canada", US: "États-Unis", GB: "Royaume-Uni", ES: "Espagne",
+  IT: "Italie (Rome)", MX: "Mexique", AR: "Argentine", INT: "International" };
 let paper = null, // journal ouvert
   feeds = {}; // titres chargés, par journal
 function stripHtml(h) {
@@ -3396,9 +3592,7 @@ function parseFeed(xml) {
     };
   }).filter((x) => x.title && x.link);
 }
-async function loadFeed(p) {
-  feeds[p.name] = { loading: true };
-  if (paper === p) render();
+async function fetchFeed(p) {
   let items = null;
   try {
     items = parseFeed(await fetchVia(p.rss, "text", 20000));
@@ -3416,14 +3610,24 @@ async function loadFeed(p) {
           })).filter((x) => x.title && x.link);
       } catch {}
   }
-  feeds[p.name] = items?.length ? { items, date: Date.now() } : { error: true };
-  if (paper === p && tab === "papers") render();
+  let ok = !!items?.length;
+  feeds[p.name] = ok ? { items, date: Date.now() } : { error: true };
+  pressState[p.rss] = ok ? { ok: Date.now() } : { down: Date.now() };
+  save("press", pressState);
+  return ok;
+}
+async function loadFeed(p) {
+  feeds[p.name] = { loading: true };
+  if (paper === p) render();
+  await fetchFeed(p);
+  if (isPress(tab) && (paper === p || !paper)) render();
 }
 function renderPapers(m) {
+  let set = PRESS[tab];
+  if (paper && !set.list.includes(paper)) paper = null;
   if (paper) return renderPaper(m);
-  intro(m, "📰 " + T("Journaux de droite · francophones, anglophones et hispanophones"),
-    T("Les derniers titres s’affichent dans l’app, avec un mode lecture. L’article complet reste sur le site du journal (abonnement parfois requis)."));
-  let list = PAPERS.filter((p) => prefs.lang === "all" || p.lang === prefs.lang);
+  intro(m, T(set.title), T(set.text));
+  let list = set.list.filter((p) => prefs.lang === "all" || p.lang === prefs.lang);
   for (let l of LANG_KEYS) {
     let byLang = list.filter((p) => p.lang === l);
     for (let ctry of [...new Set(byLang.map((p) => p.country))]) {
@@ -3431,8 +3635,8 @@ function renderPapers(m) {
       let head = el("div", null, "section-head");
       head.append(el("h2", langName(l) + " · " + T(countryNames[ctry] || ctry)));
       let g = el("div", null, "grid papers");
-      for (let p of arr) {
-        let t = el("article", null, "tile"),
+      for (let p of [...arr].sort((a, b) => paperDown(a) - paperDown(b))) {
+        let t = el("article", null, paperDown(p) ? "tile down" : "tile"),
           b = btn("", () => {
             if (!p.rss) return window.open(p.site, "_blank", "noopener");
             paper = p;
@@ -3443,7 +3647,10 @@ function renderPapers(m) {
         b.className = "play";
         b.append(logoBox({ name: p.name, logo: p.logo }), el("span", p.name, "name"),
           el("span", null, "meta"));
-        b.lastChild.append(el("span", p.rss ? T("▶ Titres") : T("↗ Site"), p.rss ? "badge live" : "badge"));
+        if (paperDown(p)) {
+          b.firstChild.append(el("span", T("Hors service"), "offtag"));
+          b.lastChild.append(el("span", T("Hors service temporairement"), "badge off"));
+        } else b.lastChild.append(el("span", p.rss ? T("▶ Titres") : T("↗ Site"), p.rss ? "badge live" : "badge"));
         t.append(b);
         g.append(t);
       }
@@ -3455,7 +3662,7 @@ function renderPaper(m) {
   let p = paper,
     f = feeds[p.name] || { loading: true },
     bar = el("div", null, "paperbar");
-  bar.append(btn("‹ " + T("Journaux"), () => { paper = null; render(); }),
+  bar.append(btn("‹ " + T(tab === "persecution" ? "Retour" : "Journaux"), () => { paper = null; render(); }),
     el("strong", p.name),
     btn("↻", () => loadFeed(p)),
     link(T("Site ↗"), p.site, "extlink"));
@@ -3652,6 +3859,7 @@ function play(c) {
   let rank = { pluto: 0, youtube: 0, hls: 1, iframe: 1, img: 2, web: 3 },
     ordered = [...c.sources];
   if (prefs.auto) ordered.sort((a, b) => rank[a.type] - rank[b.type]);
+  ordered.sort((a, b) => broken(a.url) - broken(b.url));
   current = { ...c, sources: ordered };
   sourceIndex = 0;
   openSource(0);
@@ -3901,6 +4109,14 @@ $("airplay").onclick = airplay;
 updateAirplay();
 $("star").onclick = () => current && toggle(current.id);
 $("help").onclick = () => tour(0);
+$("update").onclick = () => {
+  if (verifying) {
+    verifying.stop = true;
+    return notify(T("Arrêt de la mise à jour…"));
+  }
+  verifyAll(tab === "options" ? $("main").querySelector(".updateout") : null);
+};
+updateButton();
 document.addEventListener("keydown", (e) => {
   if (e.key !== "Escape") return;
   if (!$("tour").hidden) return closeTour();
@@ -3924,7 +4140,6 @@ document.querySelectorAll("nav button").forEach(
    définitive (vidéo supprimée, chaîne inexistante, intégration interdite) retire la source;
    une chaîne sans source restante est retirée de l'app. Le « Direct » ne fait qu'indiquer
    si la chaîne est en ondes maintenant. */
-let verifying = null;
 function probe(url) {
   return new Promise((res) => {
     let box = el("div"),
@@ -3969,35 +4184,75 @@ function probe(url) {
     });
   });
 }
+// Flux HLS : on lit la liste de lecture. Une erreur HTTP = hors service; un blocage réseau
+// (CORS, hors ligne) ne dit rien de l'état du flux et ne change rien.
+async function probeHls(url) {
+  try {
+    let r = await fetch(url, { signal: timeout(10000), cache: "no-store" });
+    if (!r.ok) return "fail";
+    return /#EXTM3U/.test(await r.text()) ? "ok" : "fail";
+  } catch {
+    return "unknown";
+  }
+}
+// Bouton « Mise à jour » : vérifie les chaînes YouTube, les flux vidéo et les journaux.
+// Ce qui ne répond pas est affiché « Hors service temporairement » (logo grisé), et
+// redevient normal dès qu'une mise à jour le retrouve en service.
+function updateButton() {
+  let b = $("update");
+  if (!b) return;
+  b.classList.toggle("busy", !!verifying);
+  b.dataset.pct = verifying ? Math.round((verifying.n / Math.max(verifying.total, 1)) * 100) + "%" : "";
+  let label = verifying ? T("Arrêter la mise à jour") : T("Mise à jour : vérifier les chaînes et les journaux");
+  b.setAttribute("aria-label", label);
+  b.title = label;
+}
 async function verifyAll(out) {
   if (verifying) return;
+  if (!navigator.onLine) return notify(T("Pas de connexion Internet : mise à jour impossible."));
+  verifying = { n: 0, total: 0, fail: 0, live: 0, stop: false };
+  updateButton();
+  notify(T("Mise à jour en cours… touchez ⟳ pour arrêter."));
+  let ytOk = true;
   try {
     await ensureYT();
   } catch {
-    return notify(T("YouTube est inaccessible : vérification impossible."));
+    ytOk = false;
   }
   // On vérifie le catalogue complet, y compris les sources déjà masquées.
   let saveHide = prefs.hideBroken;
   prefs.hideBroken = false;
   merge();
   prefs.hideBroken = saveHide;
-  let jobs = [];
+  // Listes iptv-org (des milliers de flux) : seulement les favoris et les chaînes déjà regardées.
+  let remoteUrls = new Set(remote.flatMap((c) => c.sources.map((s) => s.url))),
+    mine = new Set([...fav, ...history.map((h) => h.id)]),
+    seen = new Set(),
+    yt = [],
+    net = [];
   for (let c of channels)
-    for (let s of c.sources)
-      if (s.type === "youtube" && !jobs.some((j) => j.s.url === s.url)) jobs.push({ c, s });
-  verifying = { n: 0, total: jobs.length, fail: 0, live: 0, stop: false };
+    for (let s of c.sources) {
+      if (seen.has(s.url)) continue;
+      if (s.type === "youtube" && ytOk) yt.push({ c, s });
+      else if (s.type === "hls" && (!remoteUrls.has(s.url) || mine.has(c.id))) net.push({ c, s });
+      else continue;
+      seen.add(s.url);
+    }
+  for (let p of ALL_PAPERS) if (p.rss && !seen.has(p.rss)) (seen.add(p.rss), net.push({ p }));
+  verifying.total = yt.length + net.length;
+  let before = { src: JSON.stringify(srcChecks), press: JSON.stringify(pressState) },
+    answered = 0;
   const show = () => {
-    if (out?.isConnected)
-      out.textContent = Tf("Vérification : {n}/{total} · {fail} en panne · {live} en direct", verifying);
+    let t = Tf("Mise à jour : {n}/{total} · {fail} hors service · {live} en direct", verifying);
+    if (out?.isConnected) out.textContent = t;
+    updateButton();
   };
   show();
-  let i = 0;
-  async function worker() {
-    while (i < jobs.length && !verifying.stop) {
-      let { c, s } = jobs[i++],
-        r = await probe(s.url),
-        isLiveSrc = /live_stream/.test(s.url);
-      if (isLiveSrc) {
+  async function ytWorker() {
+    while (yt.length && !verifying.stop) {
+      let { c, s } = yt.shift(),
+        r = await probe(s.url);
+      if (/live_stream/.test(s.url)) {
         if (r === "ok") {
           liveNow[c.id] = Date.now();
           verifying.live++;
@@ -4007,17 +4262,50 @@ async function verifyAll(out) {
         markSrc(s.url, false, true);
         verifying.fail++;
       }
+      if (r === "ok") answered++;
       verifying.n++;
       show();
     }
   }
-  await Promise.all([worker(), worker()]);
+  async function netWorker() {
+    while (net.length && !verifying.stop) {
+      let { c, s, p } = net.shift();
+      if (p) {
+        if (await fetchFeed(p)) answered++;
+        else verifying.fail++;
+      } else {
+        let r = await probeHls(s.url);
+        if (r === "ok") (answered++, markSrc(s.url, true));
+        else if (r === "fail") {
+          markSrc(s.url, false, true);
+          verifying.fail++;
+        }
+      }
+      verifying.n++;
+      show();
+    }
+  }
+  await Promise.all([ytWorker(), ytWorker(), ytWorker(), netWorker(), netWorker(), netWorker(), netWorker()]);
   save("liveNow", liveNow);
   let v = verifying;
   verifying = null;
+  // Rien n'a répondu : c'est la connexion qui est en cause, pas les chaînes. On ne garde rien.
+  if (!answered && v.n >= 5) {
+    srcChecks = JSON.parse(before.src);
+    pressState = JSON.parse(before.press);
+    save("src", srcChecks);
+    save("press", pressState);
+    merge();
+    render();
+    updateButton();
+    return notify(T("Aucune réponse : la connexion semble coupée. Rien n’a été marqué hors service."));
+  }
+  if (!v.stop) save("lastUpdate", Date.now());
   merge();
   render();
-  notify(Tf("Vérification terminée : {fail} sources en panne retirées, {live} chaînes en direct.", v));
+  updateButton();
+  notify(Tf(v.stop ? "Mise à jour arrêtée : {fail} hors service, {live} chaînes en direct." :
+    "Mise à jour terminée : {fail} hors service temporairement, {live} chaînes en direct.", v));
 }
 
 /* ---------- Présentation (première ouverture) ---------- */
@@ -4025,8 +4313,8 @@ const TOUR = [
   ["👋", "Bienvenue dans GéoDirect", "Télé en direct, caméras du monde, podcasts et journaux, réunis dans une seule app. Choisissez la langue de l’interface :"],
   ["📺", "La télé en direct", "Chaînes d’information, Pluto TV et chaînes YouTube. « ▶ Dans l’app » se lit ici; « ↗ Externe » s’ouvre chez le diffuseur. Les puces du haut filtrent par langue : français, anglais ou espagnol."],
   ["🏙️", "Caméras en direct", "Le menu du haut donne accès aux caméras des grandes villes et aux caméras d’autoroute du Québec, de la Colombie-Britannique, de New York et de la Californie, lues dans l’app."],
-  ["🎙️", "Podcasts et journaux", "Les podcasts populaires (Joe Rogan, Tucker Carlson, Thinkerview…) se lisent dans l’app. « Journaux de droite » affiche les derniers titres en français, en anglais et en espagnol, avec un mode lecture."],
-  ["💡", "Astuces", "★ ajoute aux favoris. ⛶ Plein écran et AirPlay sont dans le lecteur. Options → « Vérifier les chaînes » teste toutes les chaînes et retire celles qui ne fonctionnent plus. Le bouton ? en haut ou Options → Aide rouvre cette présentation."],
+  ["🎙️", "Podcasts et journaux", "Les podcasts populaires (Joe Rogan, Tucker Carlson, Thinkerview…) se lisent dans l’app. « Journaux de droite », « Journaux de gauche » et « Religion et persécution » affichent les derniers titres en français, en anglais et en espagnol, avec un mode lecture."],
+  ["💡", "Astuces", "★ ajoute aux favoris. ⛶ Plein écran et AirPlay sont dans le lecteur. Le bouton ⟳ en haut fait une mise à jour : les chaînes et journaux qui ne répondent pas s’affichent avec un logo grisé « Hors service temporairement ». Le bouton ? rouvre cette présentation."],
 ];
 let tourStep = 0;
 function tour(i = 0) {
@@ -4113,10 +4401,10 @@ function options(m) {
     el("p", T("▶ Dans l’app : lecture ici. ↗ Externe : ouverture chez le diffuseur. Si une chaîne YouTube n’est pas en direct, touchez « Vidéos récentes ». Pour une caméra hors ligne, essayez un autre flux."), "muted"),
     el("p", T("Plein écran : bouton ⛶ du lecteur. AirPlay : bouton AirPlay (vidéos Pluto et caméras) ou Recopie de l’écran pour YouTube."), "muted"),
   );
-  p = panel(T("Vérifier les chaînes"));
-  let out = el("p", "", "muted");
+  p = panel(T("Mise à jour des chaînes et journaux"));
+  let out = el("p", "", "muted updateout");
   p.append(
-    btn(verifying ? T("Arrêter la vérification") : T("Vérifier toutes les chaînes"), () => {
+    btn(verifying ? T("Arrêter la mise à jour") : "⟳ " + T("Mettre à jour maintenant"), () => {
       if (verifying) {
         verifying.stop = true;
         return;
@@ -4125,16 +4413,21 @@ function options(m) {
       render();
     }),
   );
-  check(p, T("Masquer les chaînes et sources en panne"), "hideBroken");
+  check(p, T("Masquer les chaînes hors service (au lieu de griser leur logo)"), "hideBroken");
+  let last = load("lastUpdate", 0);
   p.append(
     out,
-    el("p", Tf("Teste chaque chaîne YouTube sur cet appareil (environ 5 minutes) : celles qui sont supprimées ou interdites d’intégration sont retirées, et « ● En direct » s’affiche sur celles qui diffusent. Les lectures ratées comptent aussi. Chaînes ou sources masquées actuellement : {n}.", { n: hiddenCount }), "muted"),
-    btn(T("Réafficher tout"), () => {
+    el("p", Tf("Le bouton ⟳ en haut (ou celui-ci) teste les chaînes YouTube, les flux vidéo et les journaux sur cet appareil (quelques minutes). Ce qui ne répond pas garde sa place avec un logo grisé « Hors service temporairement », et redevient normal à la prochaine mise à jour s’il fonctionne. « ● En direct » s’affiche sur les chaînes qui diffusent. Hors service actuellement : {n} chaînes, {p} journaux.",
+      { n: channels.filter((c) => c.down).length + hiddenCount, p: ALL_PAPERS.filter(paperDown).length }), "muted"),
+    el("p", last ? Tf("Dernière mise à jour : {d}", { d: new Date(last).toLocaleString(prefs.ui, { dateStyle: "medium", timeStyle: "short" }) }) : T("Aucune mise à jour faite sur cet appareil."), "muted"),
+    btn(T("Tout remettre en service"), () => {
       srcChecks = {};
       save("src", srcChecks);
+      pressState = {};
+      save("press", pressState);
       merge();
       render();
-      notify(T("Toutes les chaînes sont réaffichées"));
+      notify(T("Toutes les chaînes et tous les journaux sont remis en service"));
     }),
   );
   p = panel(T("Apparence et lecture"));
@@ -4204,7 +4497,7 @@ function options(m) {
     }),
     el(
       "p",
-      T("Votre propre relais (fichier cap-orient-relais-worker.js du ZIP, Cloudflare gratuit) est le plus fiable : il sert à Pluto TV, aux caméras d’autoroute et aux journaux. Les relais publics (allorigins, codetabs, rss2json) dépannent sans installation."),
+      T("Votre propre relais (fichier geodirect-relais-worker.js du ZIP, Cloudflare gratuit) est le plus fiable : il sert à Pluto TV, aux caméras d’autoroute et aux journaux. Les relais publics (allorigins, codetabs, rss2json) dépannent sans installation."),
       "muted",
     ),
   );
@@ -4349,7 +4642,7 @@ function options(m) {
           type: "application/json",
         }),
       );
-      a.download = "cap-orient-sauvegarde.json";
+      a.download = "geodirect-sauvegarde.json";
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     }),
@@ -4408,7 +4701,7 @@ function options(m) {
   p.append(
     el(
       "p",
-      T("GéoDirect 2.9 — reconstruction indépendante. Les flux appartiennent à leurs diffuseurs; disponibilité variable selon la région."),
+      T("GéoDirect 3.0 — reconstruction indépendante. Les flux appartiennent à leurs diffuseurs; disponibilité variable selon la région."),
       "muted",
     ),
   );
