@@ -2150,7 +2150,7 @@ const I18N = {
 "Parlements et politique": "Parliaments and politics",
 "Passer": "Skip",
 "Plein écran": "Full screen",
-"Plein écran : bouton ⛶ du lecteur. AirPlay : bouton AirPlay (vidéos Pluto et caméras) ou Recopie de l’écran pour YouTube.": "Full screen: the player’s ⛶ button. AirPlay: the AirPlay button (Pluto videos and cams) or Screen Mirroring for YouTube.",
+"Plein écran : bouton ⛶ du lecteur. Pour la télé du salon : Recopie de l’écran (Centre de contrôle).": "Full screen: the player’s ⛶ button. For your TV: Screen Mirroring (Control Centre).",
 "Plein écran : touchez ⛶ dans le lecteur YouTube, ou tournez l’iPhone à l’horizontale.": "Full screen: tap ⛶ in the YouTube player, or turn the iPhone sideways.",
 "Plus de caméras du monde entier :": "More cams from around the world:",
 "Pluto TV : lecture intégrée disponible": "Pluto TV: in-app playback available",
@@ -2229,7 +2229,7 @@ const I18N = {
 "▶ Dans l’app : lecture ici. ↗ Externe : ouverture chez le diffuseur. Si une chaîne YouTube n’est pas en direct, touchez « Vidéos récentes ». Pour une caméra hors ligne, essayez un autre flux.": "▶ In app: plays here. ↗ External: opens at the broadcaster. If a YouTube channel isn’t live, tap “Recent videos”. For an offline cam, try another stream.",
 "▶ Titres": "▶ Headlines",
 "● En direct": "● Live",
-"★ ajoute aux favoris. ⛶ Plein écran et AirPlay sont dans le lecteur. Options → « Vérifier les chaînes » teste toutes les chaînes et retire celles qui ne fonctionnent plus. Le bouton ? en haut ou Options → Aide rouvre cette présentation.": "★ adds to favourites. ⛶ Full screen and AirPlay are in the player. Settings → “Check channels” tests every channel and removes those that no longer work. The ? button at the top or Settings → Help reopens this introduction.",
+"★ ajoute aux favoris. ⛶ Plein écran est dans le lecteur. Options → « Vérifier les chaînes » teste toutes les chaînes et retire celles qui ne fonctionnent plus. Le bouton ? en haut ou Options → Aide rouvre cette présentation.": "★ adds to favourites. ⛶ Full screen is in the player. Settings → “Check channels” tests every channel and removes those that no longer work. The ? button at the top or Settings → Help reopens this introduction.",
 "Amsterdam · place du Dam": "Amsterdam · Dam Square",
 "Chicago · lac Michigan": "Chicago · Lake Michigan",
 "Chutes du Niagara": "Niagara Falls",
@@ -2414,7 +2414,7 @@ const I18N = {
 "Parlements et politique": "Parlamentos y política",
 "Passer": "Omitir",
 "Plein écran": "Pantalla completa",
-"Plein écran : bouton ⛶ du lecteur. AirPlay : bouton AirPlay (vidéos Pluto et caméras) ou Recopie de l’écran pour YouTube.": "Pantalla completa: botón ⛶ del reproductor. AirPlay: botón AirPlay (vídeos de Pluto y cámaras) o Duplicar pantalla para YouTube.",
+"Plein écran : bouton ⛶ du lecteur. Pour la télé du salon : Recopie de l’écran (Centre de contrôle).": "Pantalla completa: botón ⛶ del reproductor. Para el televisor: Duplicar pantalla (Centro de control).",
 "Plein écran : touchez ⛶ dans le lecteur YouTube, ou tournez l’iPhone à l’horizontale.": "Pantalla completa: toque ⛶ en el reproductor de YouTube o gire el iPhone en horizontal.",
 "Plus de caméras du monde entier :": "Más cámaras de todo el mundo:",
 "Pluto TV : lecture intégrée disponible": "Pluto TV: reproducción integrada disponible",
@@ -2497,7 +2497,7 @@ const I18N = {
 "▶ Dans l’app : lecture ici. ↗ Externe : ouverture chez le diffuseur. Si une chaîne YouTube n’est pas en direct, touchez « Vidéos récentes ». Pour une caméra hors ligne, essayez un autre flux.": "▶ En la app: se ve aquí. ↗ Externo: se abre en la emisora. Si un canal de YouTube no está en vivo, toque «Vídeos recientes». Para una cámara desconectada, pruebe otra señal.",
 "▶ Titres": "▶ Titulares",
 "● En direct": "● En vivo",
-"★ ajoute aux favoris. ⛶ Plein écran et AirPlay sont dans le lecteur. Options → « Vérifier les chaînes » teste toutes les chaînes et retire celles qui ne fonctionnent plus. Le bouton ? en haut ou Options → Aide rouvre cette présentation.": "★ añade a favoritos. ⛶ Pantalla completa y AirPlay están en el reproductor. Ajustes → «Verificar canales» prueba todos los canales y retira los que ya no funcionan. El botón ? arriba o Ajustes → Ayuda vuelve a abrir esta presentación.",
+"★ ajoute aux favoris. ⛶ Plein écran est dans le lecteur. Options → « Vérifier les chaînes » teste toutes les chaînes et retire celles qui ne fonctionnent plus. Le bouton ? en haut ou Options → Aide rouvre cette présentation.": "★ añade a favoritos. ⛶ Pantalla completa está en el reproductor. Ajustes → «Verificar canales» prueba todos los canales y retira los que ya no funcionan. El botón ? arriba o Ajustes → Ayuda vuelve a abrir esta presentación.",
 "Amsterdam · place du Dam": "Ámsterdam · plaza Dam",
 "Chicago · lac Michigan": "Chicago · lago Míchigan",
 "Chutes du Niagara": "Cataratas del Niágara",
@@ -2639,7 +2639,7 @@ Object.assign(I18N.en, {
 "Arrêt de la mise à jour…": "Stopping the update…",
 "Aucune réponse : la connexion semble coupée. Rien n’a été marqué hors service.": "No response: the connection seems to be down. Nothing was marked offline.",
 "Les podcasts populaires (Joe Rogan, Tucker Carlson, Thinkerview…) se lisent dans l’app. « Journaux de droite », « Journaux de gauche » et « Religion et persécution » affichent les derniers titres en français, en anglais et en espagnol, avec un mode lecture.": "Popular podcasts (Joe Rogan, Tucker Carlson, Thinkerview…) play in the app. “Right-leaning papers”, “Left-leaning papers” and “Religion & persecution” show the latest headlines in French, English and Spanish, with a reading mode.",
-"★ ajoute aux favoris. ⛶ Plein écran et AirPlay sont dans le lecteur. Le bouton ⟳ en haut fait une mise à jour : les chaînes et journaux qui ne répondent pas s’affichent avec un logo grisé « Hors service temporairement ». Le bouton ? rouvre cette présentation.": "★ adds to favourites. ⛶ Full screen and AirPlay are in the player. The ⟳ button at the top runs an update: channels and newspapers that don’t respond show a greyed-out “Temporarily offline” logo. The ? button reopens this introduction."
+"★ ajoute aux favoris. ⛶ Plein écran est dans le lecteur. Le bouton ⟳ en haut fait une mise à jour : les chaînes et journaux qui ne répondent pas s’affichent avec un logo grisé « Hors service temporairement ». Le bouton ? rouvre cette présentation.": "★ adds to favourites. ⛶ Full screen is in the player. The ⟳ button at the top runs an update: channels and newspapers that don’t respond show a greyed-out “Temporarily offline” logo. The ? button reopens this introduction."
 });
 Object.assign(I18N.es, {
 "Journaux de gauche": "Periódicos de izquierda",
@@ -2673,7 +2673,7 @@ Object.assign(I18N.es, {
 "Arrêt de la mise à jour…": "Deteniendo la actualización…",
 "Aucune réponse : la connexion semble coupée. Rien n’a été marqué hors service.": "Sin respuesta: la conexión parece caída. No se marcó nada como fuera de servicio.",
 "Les podcasts populaires (Joe Rogan, Tucker Carlson, Thinkerview…) se lisent dans l’app. « Journaux de droite », « Journaux de gauche » et « Religion et persécution » affichent les derniers titres en français, en anglais et en espagnol, avec un mode lecture.": "Los pódcasts populares (Joe Rogan, Tucker Carlson, Thinkerview…) se ven en la app. «Periódicos de derecha», «Periódicos de izquierda» y «Religión y persecución» muestran los últimos titulares en francés, inglés y español, con modo lectura.",
-"★ ajoute aux favoris. ⛶ Plein écran et AirPlay sont dans le lecteur. Le bouton ⟳ en haut fait une mise à jour : les chaînes et journaux qui ne répondent pas s’affichent avec un logo grisé « Hors service temporairement ». Le bouton ? rouvre cette présentation.": "★ añade a favoritos. ⛶ Pantalla completa y AirPlay están en el reproductor. El botón ⟳ de arriba hace una actualización: los canales y periódicos que no responden aparecen con un logo atenuado «Fuera de servicio temporalmente». El botón ? vuelve a abrir esta presentación."
+"★ ajoute aux favoris. ⛶ Plein écran est dans le lecteur. Le bouton ⟳ en haut fait une mise à jour : les chaînes et journaux qui ne répondent pas s’affichent avec un logo grisé « Hors service temporairement ». Le bouton ? rouvre cette présentation.": "★ añade a favoritos. ⛶ Pantalla completa está en el reproductor. El botón ⟳ de arriba hace una actualización: los canales y periódicos que no responden aparecen con un logo atenuado «Fuera de servicio temporalmente». El botón ? vuelve a abrir esta presentación."
 });
 const T = (s) => (prefs.ui !== "fr" && I18N[prefs.ui]?.[s]) || s;
 const Tf = (s, o) => T(s).replace(/\{(\w+)\}/g, (_, k) => o[k] ?? "");
@@ -3016,6 +3016,8 @@ function chrome() {
     ),
   );
   $("langs").hidden = ["roads", "options", "cams"].includes(tab);
+  let on = $("menu").querySelector(".active");
+  if (on) $("menu").scrollLeft = on.offsetLeft - $("menu").offsetLeft - 16;
   document.querySelector(".brand small").textContent = T("Télé par Internet · en direct");
   $("help").setAttribute("aria-label", T("Aide"));
   updateButton();
@@ -3937,7 +3939,6 @@ function playVideo(url, c, t, fail, okText) {
   setTimeout(() => {
     if (t === token && !blocked && v.readyState < 2) fail();
   }, 20000);
-  updateAirplay();
 }
 // Image de caméra rafraîchie automatiquement (caméras d'autoroute).
 function playImage(url, c, t, fail) {
@@ -4073,8 +4074,7 @@ function openSource(i, retried = false) {
         });
       })
       .catch(() => {});
-    updateAirplay();
-    return;
+      return;
   }
   playVideo(s.url, c, t, fail);
 }
@@ -4088,14 +4088,6 @@ function fullscreen() {
   $("player").classList.add("big");
   notify(T("Plein écran : touchez ⛶ dans le lecteur YouTube, ou tournez l’iPhone à l’horizontale."));
 }
-function updateAirplay() {
-  $("airplay").hidden = !window.WebKitPlaybackTargetAvailabilityEvent;
-}
-function airplay() {
-  let v = $("screen").querySelector("video");
-  if (v?.webkitShowPlaybackTargetPicker) return v.webkitShowPlaybackTargetPicker();
-  notify(T("YouTube : passez en plein écran puis touchez l’icône AirPlay, ou utilisez Recopie de l’écran (Centre de contrôle)."));
-}
 $("close").onclick = () => {
   stop();
   current = null;
@@ -4105,8 +4097,6 @@ $("close").onclick = () => {
 };
 $("expand").onclick = () => $("player").classList.toggle("big");
 $("fs").onclick = fullscreen;
-$("airplay").onclick = airplay;
-updateAirplay();
 $("star").onclick = () => current && toggle(current.id);
 $("help").onclick = () => tour(0);
 $("update").onclick = () => {
@@ -4314,7 +4304,7 @@ const TOUR = [
   ["📺", "La télé en direct", "Chaînes d’information, Pluto TV et chaînes YouTube. « ▶ Dans l’app » se lit ici; « ↗ Externe » s’ouvre chez le diffuseur. Les puces du haut filtrent par langue : français, anglais ou espagnol."],
   ["🏙️", "Caméras en direct", "Le menu du haut donne accès aux caméras des grandes villes et aux caméras d’autoroute du Québec, de la Colombie-Britannique, de New York et de la Californie, lues dans l’app."],
   ["🎙️", "Podcasts et journaux", "Les podcasts populaires (Joe Rogan, Tucker Carlson, Thinkerview…) se lisent dans l’app. « Journaux de droite », « Journaux de gauche » et « Religion et persécution » affichent les derniers titres en français, en anglais et en espagnol, avec un mode lecture."],
-  ["💡", "Astuces", "★ ajoute aux favoris. ⛶ Plein écran et AirPlay sont dans le lecteur. Le bouton ⟳ en haut fait une mise à jour : les chaînes et journaux qui ne répondent pas s’affichent avec un logo grisé « Hors service temporairement ». Le bouton ? rouvre cette présentation."],
+  ["💡", "Astuces", "★ ajoute aux favoris. ⛶ Plein écran est dans le lecteur. Le bouton ⟳ en haut fait une mise à jour : les chaînes et journaux qui ne répondent pas s’affichent avec un logo grisé « Hors service temporairement ». Le bouton ? rouvre cette présentation."],
 ];
 let tourStep = 0;
 function tour(i = 0) {
@@ -4399,7 +4389,7 @@ function options(m) {
   p.append(
     btn(T("Revoir la présentation"), () => tour(0)),
     el("p", T("▶ Dans l’app : lecture ici. ↗ Externe : ouverture chez le diffuseur. Si une chaîne YouTube n’est pas en direct, touchez « Vidéos récentes ». Pour une caméra hors ligne, essayez un autre flux."), "muted"),
-    el("p", T("Plein écran : bouton ⛶ du lecteur. AirPlay : bouton AirPlay (vidéos Pluto et caméras) ou Recopie de l’écran pour YouTube."), "muted"),
+    el("p", T("Plein écran : bouton ⛶ du lecteur. Pour la télé du salon : Recopie de l’écran (Centre de contrôle)."), "muted"),
   );
   p = panel(T("Mise à jour des chaînes et journaux"));
   let out = el("p", "", "muted updateout");
